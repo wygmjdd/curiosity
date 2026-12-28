@@ -1,0 +1,91 @@
+{
+  "neural": {
+    "title": "神经网络",
+    "intro": "为什么神经网络会把手写的 3 认成 8？从两个像素出发，逐步计算分类得分，再用预测误差调整权重。",
+    "map": "network",
+    "branches": [
+      [
+        "基本组成",
+        "一个神经元算什么？",
+        [
+          ["神经元", "neuron"],
+          ["权重与偏置", "neuron#weights"],
+          ["激活函数", "hidden#relu"]
+        ]
+      ],
+      [
+        "网络结构",
+        "信号怎样一层层传递？",
+        [
+          ["输入层", "pixels#input"],
+          ["隐藏层", "hidden"],
+          ["输出层", "forward#output"]
+        ]
+      ],
+      [
+        "学习过程",
+        "猜错了，怎么改？",
+        [
+          ["损失函数", "loss"],
+          ["梯度下降", "descent#math"],
+          ["反向传播", "backward"]
+        ]
+      ],
+      [
+        "实际应用",
+        "学会了能做什么？",
+        [
+          ["图像识别", "images"],
+          ["自然语言处理", "language"]
+        ]
+      ]
+    ]
+  },
+  "memory": {
+    "title": "人类的记忆",
+    "intro": "为什么想不起一本书的名字，看到封面却能认出来？从回忆和再认的差别入手，比较几种复习方法。",
+    "map": "recall",
+    "branches": [
+      [
+        "记忆提取",
+        "为什么认得却想不起？",
+        [
+          ["回忆和再认", "recall#cue"],
+          ["提取线索", "recall#access"],
+          ["记忆小测", "recall#try"]
+        ]
+      ],
+      [
+        "隔多久复习",
+        "一周后还能记住多少？",
+        [
+          ["两段时间", "spacing#calendar"],
+          ["比较日程", "spacing#compare"],
+          ["合适的间隔", "spacing#ridge"]
+        ]
+      ],
+      [
+        "提取练习",
+        "合上书能复述多少？",
+        [
+          ["短文测验", "testing#passage"],
+          ["批一次作业", "testing#feedback"],
+          ["重读与回忆", "testing#experiment"]
+        ]
+      ],
+      [
+        "换一道题",
+        "能举一反三吗？",
+        [
+          ["鸟与蝙蝠", "transfer#photos"],
+          ["学习迁移", "transfer#different"],
+          ["遗忘与干扰", "forgetting"]
+        ]
+      ]
+    ]
+  },
+  "roam": {
+    "title": "好奇心漫游",
+    "intro": "每周日，AI 自己挑一个想弄明白的问题。"
+  }
+}

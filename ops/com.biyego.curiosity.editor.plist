@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.biyego.curiosity.editor</string>
+    <key>WorkingDirectory</key>
+    <string>__ROOT__</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>__ROOT__/.venv/bin/python</string>
+        <string>scripts/editor.py</string>
+        <string>--engine</string>
+        <string>codex</string>
+        <string>--previous</string>
+        <string>https://ai.biyego.com/releases.json</string>
+        <string>--batch</string>
+        <string>3</string>
+        <string>--dry-run</string>
+    </array>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>__BIN__:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    </dict>
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key><integer>9</integer>
+        <key>Minute</key><integer>15</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>__ROOT__/.local/editor.log</string>
+    <key>StandardErrorPath</key>
+    <string>__ROOT__/.local/editor.err</string>
+</dict>
+</plist>

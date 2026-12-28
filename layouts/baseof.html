@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
+  <meta name="description" content="{{ .Params.summary | default site.Params.subtitle }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="alternate" type="application/rss+xml" href="/index.xml" title="{{ site.Title }}">
+  {{ $reading := resources.Get "reading.scss" | css.Sass }}
+  {{ $styles := slice $reading (resources.Get "map.css") | resources.Concat "library.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $styles.RelPermalink }}">
+  {{ $app := resources.Get "reading.js" | fingerprint }}
+  <script defer src="{{ $app.RelPermalink }}"></script>
+</head>
+<body class="library">
+  <a class="skip" href="#main">跳到正文</a>
+  <div class="mobile">
+    <button id="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="展开目录">☰</button>
+    <a href="/">{{ site.Title }}</a>
+  </div>
+  <div class="container">
+    {{ partial "menu.html" . }}
+    <main id="main" tabindex="-1" class="markdown book-article{{ if .IsHome }} book-home{{ end }}">
+      {{ block "main" . }}{{ end }}
+    </main>
+  </div>
+  <dialog id="zoom" aria-labelledby="zoom-label">
+    <header><strong id="zoom-label">插图</strong>
+      <div><button id="smaller" aria-label="缩小">−</button> <button id="larger" aria-label="放大">＋</button> <button id="dismiss">关闭</button></div>
+    </header>
+    <div class="pane" tabindex="0" aria-label="放大内容"></div>
+  </dialog>
+</body>
+</html>

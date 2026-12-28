@@ -1,0 +1,10 @@
+<rss version="2.0"><channel>
+  <title>{{ site.Title }}</title><link>{{ site.BaseURL }}</link>
+  <description>{{ site.Params.subtitle }}</description><language>zh-CN</language>
+  {{ range (where site.RegularPages "Section" "read").ByDate.Reverse }}
+    <item><title>{{ .Title }}</title><link>{{ .Permalink }}</link><guid>{{ .Permalink }}</guid>
+      <description>{{ .Params.summary }}</description>
+      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
+    </item>
+  {{ end }}
+</channel></rss>

@@ -1,0 +1,35 @@
+{{ define "main" }}
+{{ $topic := index hugo.Data.topics .Params.topic }}
+<header id="article" data-key="{{ .Params.key }}">
+  <h1>{{ .Title }}</h1>
+  <div class="article-meta">
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006年1月2日" }}</time>
+    {{ partial "subject.html" . }}
+    {{ with $topic.map }}{{ if ne . $.Params.key }}{{ with site.GetPage (printf "/read/%s" .) }}<a href="{{ .RelPermalink }}#map">知识地图</a>{{ end }}{{ end }}{{ end }}
+    <span>AI 撰写</span><span>约 {{ .Params.minutes }} 分钟</span>
+    <button id="toggle-outline" aria-controls="outline" aria-expanded="false">本文目录</button>
+  </div>
+  <nav id="outline" aria-label="本文目录" hidden>
+    <ol>
+      {{ if .Params.hasmap }}<li><a href="#map">知识地图</a></li>{{ end }}
+      {{ range .Params.landmarks }}<li><a href="#{{ .id }}">{{ .title }}</a></li>{{ end }}
+    </ol>
+  </nav>
+  {{ with .Params.revision }}<p class="note">修订说明　{{ . }}</p>{{ end }}
+</header>
+<div class="prose">{{ .Content }}</div>
+{{ with .Params.links }}
+  <section class="related"><h2>相关阅读</h2>
+    {{ range . }}
+      {{ $target := site.GetPage (printf "/read/%s" .id) }}
+      <p><a href="{{ $target.RelPermalink }}">{{ $target.Title }}</a><br><small>{{ .why }}</small></p>
+    {{ end }}
+  </section>
+{{ end }}
+<nav class="article-nav" aria-label="同专题阅读">
+  {{ $books := (where site.RegularPages "Params.topic" .Params.topic).ByDate.Reverse }}
+  {{ with $books.Prev . }}<a rel="prev" href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
+  <a href="/topics/{{ .Params.topic }}/">{{ $topic.title }}目录</a>
+  {{ with $books.Next . }}<a rel="next" href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+</nav>
+{{ end }}

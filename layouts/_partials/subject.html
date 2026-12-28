@@ -1,0 +1,1 @@
+<a href="/topics/{{ .Params.topic }}/">{{ (index hugo.Data.topics .Params.topic).title }}{{ if ne .Params.topic "roam" }} · 第 {{ .Params.chapter }} 篇{{ end }}</a>

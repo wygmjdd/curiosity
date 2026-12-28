@@ -1,0 +1,42 @@
+{{ $topic := index hugo.Data.topics .Page.Params.topic }}
+<section class="knowledge-map" aria-labelledby="map">
+  <div class="map-head">
+    <h2 id="map">知识地图</h2>
+    <span class="key">可阅读</span><span class="key planned">待更新</span>
+    <button class="map-expand" type="button" aria-haspopup="dialog">放大查看</button>
+  </div>
+  <div class="map-body">
+    <svg class="map-tree" viewBox="0 0 704 288" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="{{ $topic.title }}知识地图">
+      <path class="trunk" d="M352 44V64M88 80V72Q88 64 96 64H608Q616 64 616 72V80M264 64V80M440 64V80"/>
+      <rect class="root-box" x="288" y="4" width="128" height="40" rx="6"/>
+      <text x="352" y="30" font-weight="600" text-anchor="middle" font-size="16">{{ $topic.title }}</text>
+      {{ range $i, $branch := $topic.branches }}
+        <g transform="translate({{ mul $i 176 }} 0)" role="group" aria-label="{{ index $branch 0 }}">
+          <rect class="region" x="8" y="80" width="160" height="200" rx="6"/>
+          <text x="24" y="109" font-size="15" font-weight="600">{{ index $branch 0 }}</text>
+          <g class="concept" transform="translate(120 88)">{{ partial "icon.html" $i }}</g>
+          <text class="hint" x="24" y="132" font-size="12">{{ index $branch 1 }}</text>
+          <path class="twig" d="M24 148V{{ add 124 (mul 40 (len (index $branch 2))) }}"/>
+          {{ range $j, $item := index $branch 2 }}
+            <g transform="translate(0 {{ add 172 (mul 40 $j) }})">
+              <path class="twig" d="M24 -8q0 8 8 8h8"/>
+              {{ partial "node.html" (dict "item" $item "svg" true) }}
+            </g>
+          {{ end }}
+        </g>
+      {{ end }}
+    </svg>
+    <div class="map-list">
+      <strong>{{ $topic.title }}</strong>
+      {{ range $i, $branch := $topic.branches }}
+        <div class="limb">
+          <div class="limb-label">
+            <svg class="concept" aria-hidden="true" viewBox="0 0 32 28">{{ partial "icon.html" $i }}</svg>
+            <strong>{{ index $branch 0 }}</strong><span>{{ index $branch 1 }}</span>
+          </div>
+          <ul>{{ range index $branch 2 }}<li>{{ partial "node.html" (dict "item" . "svg" false) }}</li>{{ end }}</ul>
+        </div>
+      {{ end }}
+    </div>
+  </div>
+</section>

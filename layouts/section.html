@@ -1,0 +1,42 @@
+{{ define "main" }}
+{{ if eq .Section "read" }}
+  <h1>{{ .Title }}</h1>
+  <p class="article-meta">共 {{ len .Pages }} 篇 <a href="/topics/">按专题浏览</a></p>
+  {{ range .Pages.GroupByDate "2006年1月" }}
+    <h2>{{ .Key }}</h2>{{ partial "list.html" .Pages }}
+  {{ end }}
+{{ else if .Params.topic }}
+  {{ $topic := index hugo.Data.topics .Params.topic }}
+  {{ $books := (where site.RegularPages "Params.topic" .Params.topic).ByDate }}
+  <div class="article-meta"><a href="/topics/">全部专题</a> 共 {{ len $books }} 篇</div>
+  <h1>{{ .Title }}</h1><p>{{ $topic.intro }}</p>
+  {{ if eq .Params.topic "roam" }}
+    {{ range $books.Reverse }}<h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2><p>{{ .Params.summary }}</p><small>{{ .Date.Format "2006年1月2日" }}</small>{{ end }}
+  {{ else }}
+    <div class="article-meta">
+      {{ with index $books 0 }}<a href="{{ .RelPermalink }}">从第一篇读起</a>{{ end }}
+      {{ with site.GetPage (printf "/read/%s" $topic.map) }}<a href="{{ .RelPermalink }}#map">知识地图</a>{{ end }}
+    </div>
+    {{ range $books.GroupByParam "season" }}
+      <h2>第 {{ .Key }} 季</h2>
+      {{ $part := "" }}
+      {{ range .Pages.ByDate }}
+        {{ if ne $part .Params.part }}{{ $part = .Params.part }}<h3>{{ $part }}</h3>{{ end }}
+        <p><a href="{{ .RelPermalink }}">{{ .Title }}</a> <small>{{ .Date.Format "2006-01-02" }}</small></p>
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ else }}
+  <h1>{{ .Title }}</h1>
+  <a href="/read/">按日期浏览</a>
+  {{ range site.Params.topics }}
+    {{ with site.GetPage (printf "/topics/%s" .) }}
+      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <p>{{ (index hugo.Data.topics .Params.topic).intro }}</p>
+      {{ with index (where site.RegularPages "Params.topic" .Params.topic).ByDate 0 }}
+        <p class="note">从这里读起　<a href="{{ .RelPermalink }}">{{ .Title }}</a></p>
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ end }}

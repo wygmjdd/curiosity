@@ -1,0 +1,6 @@
+{
+  "status": "approved",
+  "sha256": "f5b158cb9bbd8a046d9dec332ae7e1d20dd134bee9a0c52f7f8aeb42fbb0381d",
+  "reviewer": "独立 AI 复核 · 网络结构与预测",
+  "evidence": "Keras 的 MNIST 和 Flatten 文档分别确认 60,000 张训练图、10,000 张测试图、28×28 的 8 位像素和独立标签，以及保留批大小的展平规则，故 (10,28,28) 变为 (10,784)。https://keras.io/api/datasets/mnist/ 和 https://keras.io/api/layers/reshaping_layers/flatten/。核对 TensorFlow 初学者教程中的浮点缩放和建模顺序，按 NumPy reshape 的 C、F 索引次序验算逐行读数。https://www.tensorflow.org/tutorials/quickstart/beginner 和 https://numpy.org/doc/stable/reference/generated/numpy.reshape.html。28 列图的两个位置从 1 起是 203、567，从 0 起是 202、566。总览 three.png 两处格心灰度 51、153，换成墨量并除以 255 得 0.8、0.4。逐格取样自绘 pixels.png 的三组 25 个格心，原图与开头的 25 个数相符。两组蓝格分别在第 6、16 格和第 1、21 格，三图涂色数为 11、13、13。复算右移后两处取值均归零，补点及擦除后同为 (1,0)，两图仅第 1、21 格不同。按 Keras Dense 文档核准每个神经元的权重分配，用五组像素与权重的同步重排验证点积相等。https://keras.io/api/layers/core_layers/dense/。对照桌面和手机 Mermaid 四条箭头，图像经过输入与打分，标签只在计算损失时汇入。全连接层的链接已指向给出定义的小节，三处正文引用、推荐目标和旧版六个锚点均有效，预计阅读与练习 12 分钟。"
+}

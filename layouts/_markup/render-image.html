@@ -1,0 +1,21 @@
+{{ $image := .Page.Resources.GetMatch .Destination }}
+{{ $svg := strings.HasSuffix .Destination ".svg" }}
+{{ $w := 0 }}{{ $h := 0 }}
+{{ if $svg }}
+  {{ $size := index (findRESubmatch `viewBox="0 0 ([0-9.]+) ([0-9.]+)"` $image.Content 1) 0 }}
+  {{ $w = math.Ceil (float (index $size 1)) }}{{ $h = math.Ceil (float (index $size 2)) }}
+{{ else }}{{ $w = $image.Width }}{{ $h = $image.Height }}{{ end }}
+<figure class="illustration">
+  <button type="button" aria-label="放大查看 · {{ .Text }}" aria-haspopup="dialog">
+    <picture>
+    {{ if $svg }}
+      {{ with .Page.Resources.GetMatch (replace .Destination ".svg" "-mobile.svg") }}
+        {{ $small := index (findRESubmatch `viewBox="0 0 ([0-9.]+) ([0-9.]+)"` .Content 1) 0 }}
+        <source media="(max-width: 46rem)" srcset="{{ .RelPermalink }}" width="{{ math.Ceil (float (index $small 1)) }}" height="{{ math.Ceil (float (index $small 2)) }}">
+      {{ end }}
+    {{ end }}
+    <img class="{{ if $svg }}diagram{{ else }}photo{{ end }}" src="{{ $image.RelPermalink }}" alt="{{ .Text }}" width="{{ $w }}" height="{{ $h }}">
+    </picture>
+  </button>
+  <figcaption>{{ if not $svg }}{{ .Text }}　{{ end }}<button type="button" aria-haspopup="dialog">放大查看</button></figcaption>
+</figure>

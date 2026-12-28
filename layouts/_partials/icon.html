@@ -1,0 +1,11 @@
+{{ if eq . 0 }}
+<path d="M5 4 15 11M5 14H15M5 24 15 17M23 14H30"/>
+    <circle cx="18" cy="14" r="6"/><circle cx="4" cy="4" r="2"/><circle cx="4" cy="14" r="2"/><circle cx="4" cy="24" r="2"/><circle cx="30" cy="14" r="1.5"/>
+{{ else if eq . 1 }}
+<path d="M4 7 16 3 28 14 16 25 4 21 16 3M4 7 16 25M4 7 16 14 4 21M16 14H28" stroke-opacity=".7"/>
+    <circle cx="4" cy="7" r="2.3"/><circle cx="4" cy="21" r="2.3"/><circle cx="16" cy="3" r="2.3"/><circle cx="16" cy="14" r="2.3"/><circle cx="16" cy="25" r="2.3"/><circle cx="28" cy="14" r="2.3"/>
+{{ else if eq . 2 }}
+<path d="M2 3 Q16 44 30 3"/><circle cx="4" cy="8.4" r="2.3"/><circle cx="8" cy="16.8" r="2.3"/><circle cx="13" cy="22.6" r="2.3"/>
+{{ else if eq . 3 }}
+<path d="M8 2H2V8M24 2H30V8M2 20V26H8M30 20V26H24"/><path d="M10 8C13 4 24 5 20 10Q19 12 14 14C24 12 22 21 15 22Q11 23 9 20" stroke-width="2.2"/>
+{{ end }}

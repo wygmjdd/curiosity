@@ -1,0 +1,17 @@
+{{ $label := index .item 0 }}
+{{ $target := split (index .item 1) "#" }}
+{{ $page := site.GetPage (printf "/read/%s" (index $target 0)) }}
+{{ $href := "" }}
+{{ with $page }}
+  {{ $href = .RelPermalink }}
+  {{ if gt (len $target) 1 }}{{ $href = printf "%s#%s" $href (index $target 1) }}{{ end }}
+{{ end }}
+{{ if .svg }}
+  {{ if $page }}<a href="{{ $href }}" aria-label="{{ $label }}，{{ $page.Title }}"><title>{{ $page.Title }}</title>
+  {{ else }}<g class="planned" role="group" aria-label="{{ $label }}，待更新">{{ end }}
+    <rect x="32" y="-18" width="128" height="36" rx="4" fill="transparent"/>
+    <circle cx="44" cy="0" r="3.5"/>
+    <text x="56" y="4" font-size="13">{{ $label }}</text>
+  {{ if $page }}</a>{{ else }}</g>{{ end }}
+{{ else if $page }}<a href="{{ $href }}">{{ $label }}</a>
+{{ else }}<span class="planned">{{ $label }}<span class="map-sr">，待更新</span></span>{{ end }}

@@ -1,0 +1,8 @@
+.venv/
+.build/
+.local/
+__pycache__/
+.hugo_build.lock
+resources/_gen/
+public/
+.DS_Store

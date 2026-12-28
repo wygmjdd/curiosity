@@ -1,0 +1,2 @@
+hugo==0.165.0
+playwright==1.61.0

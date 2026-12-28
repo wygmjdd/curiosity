@@ -1,0 +1,5 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+<p class="note">先把想弄明白的事情记在这里。</p>
+<ul class="archive">{{ range hugo.Data.ideas }}<li>{{ . }}</li>{{ end }}</ul>
+{{ end }}

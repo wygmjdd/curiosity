@@ -1,0 +1,24 @@
+<nav class="book-menu" id="menu" aria-label="图书馆目录">
+  <a class="brand" href="/">{{ site.Title }}</a>
+  <p>{{ site.Params.subtitle }}</p>
+  <input id="search" type="search" autocomplete="off" aria-label="搜索文章" placeholder="搜索文章">
+  <div id="results" aria-live="polite"></div>
+  {{ range site.Params.topics }}
+    {{ $key := . }}
+    {{ with site.GetPage (printf "/topics/%s" $key) }}
+      {{ $entries := where site.RegularPages "Params.topic" $key }}
+      {{ $open := eq $.Params.topic $key }}
+      <div class="topic-row">
+        <a href="{{ .RelPermalink }}" {{ if eq $.RelPermalink .RelPermalink }}aria-current="page"{{ end }}>{{ .Title }}<span>（{{ len $entries }}）</span></a>
+        <button type="button" aria-label="展开或收起{{ .Title }}" aria-expanded="{{ $open }}" aria-controls="list-{{ $key }}"></button>
+      </div>
+      <ul id="list-{{ $key }}" {{ if not $open }}hidden{{ end }}>
+        {{ range $entries.ByDate }}
+          <li><a href="{{ .RelPermalink }}" {{ if eq $.RelPermalink .RelPermalink }}aria-current="page"{{ end }}>{{ .Title }}</a></li>
+        {{ end }}
+      </ul>
+    {{ end }}
+  {{ end }}
+  <div class="topic-row"><a href="/ideas/">好奇心清单<span>（{{ len hugo.Data.ideas }}）</span></a></div>
+  <div class="cross"><a href="{{ site.Params.blog }}">嘟嘟的个人博客</a><a href="/index.xml">RSS</a></div>
+</nav>

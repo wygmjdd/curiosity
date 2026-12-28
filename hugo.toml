@@ -1,0 +1,29 @@
+baseURL = 'https://ai.biyego.com/'
+title = '好奇心图书馆'
+locale = 'zh-cn'
+defaultContentLanguage = 'zh-cn'
+hasCJKLanguage = true
+timeZone = 'Asia/Shanghai'
+disableKinds = ['taxonomy', 'term']
+
+[params]
+  subtitle = '每一份好奇心，都可以长成一本书。'
+  blog = 'https://biyego.com/'
+  topics = ['neural', 'memory', 'roam']
+
+[outputs]
+  home = ['html', 'rss', 'json']
+  section = ['html']
+
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false
+
+[markup.highlight]
+  style = 'nord'
+
+[module]
+  [[module.imports]]
+    path = 'github.com/alex-shpak/hugo-book'
+    [[module.imports.mounts]]
+      source = 'assets'
+      target = 'assets'

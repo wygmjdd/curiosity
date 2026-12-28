@@ -1,0 +1,143 @@
+
+.library .knowledge-map {
+  margin:1.65rem 0 2rem;
+  container-type:inline-size;
+}
+.map-head {
+  display:flex;
+  align-items:center;
+  gap:.9rem;
+  flex-wrap:wrap;
+  padding-block:.75rem;
+  margin-bottom:.75rem;
+  border-top:1px solid var(--gray-200);
+}
+.library .knowledge-map h2 {
+  font-size:1.125rem;
+  font-weight:600;
+  margin:0 auto 0 0;
+}
+.map-head .key,.map-expand {
+  display:inline-flex;
+  align-items:center;
+  gap:.4rem;
+  color:var(--gray-500);
+  font-size:var(--font-size-smaller);
+}
+.map-head .key::before,.limb li>:first-child::before {
+  content:"";
+  box-sizing:border-box;
+  width:.55rem;
+  height:.55rem;
+  flex:none;
+  border-radius:50%;
+  border:1.5px solid var(--color-link);
+  background:var(--color-link);
+}
+.map-head .key.planned::before,.limb li>.planned::before {
+  border-color:var(--gray-500);
+  background:var(--body-background);
+}
+.map-head .map-expand {
+  color:var(--color-link);
+  background:none;
+  border:0;
+  cursor:zoom-in;
+  margin:-.6rem 0;
+  padding:.6rem 0 .6rem .25rem;
+}
+.map-head .map-expand:hover {text-decoration:underline;text-underline-offset:.2em}
+.map-body {
+  --map-rule:color-mix(in srgb, var(--gray-500) 56%, var(--body-background));
+  --map-tint:color-mix(in srgb, var(--color-link) 7%, var(--body-background));
+  --map-text:color-mix(in srgb, var(--gray-500) 90%, var(--body-font-color));
+  --map-line:color-mix(in srgb, var(--gray-500) 27%, var(--body-background));
+  width:100%;
+  overflow-x:auto;
+}
+.map-body .map-tree {
+  display:block;
+  width:100%;
+  min-width:704px;
+  height:auto;
+  fill:var(--body-font-color);
+  line-height:1;
+  font-family:inherit;
+}
+.map-body .trunk,.map-body .twig {fill:none;stroke:var(--map-rule);stroke-width:1}
+.map-body .root-box {fill:var(--map-tint);stroke:var(--color-link)}
+.map-body .region {fill:var(--gray-100);stroke:var(--map-line)}
+.map-body .concept {stroke:var(--gray-500);stroke-width:1.5;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.map-body .concept circle {fill:var(--gray-100)}
+.map-body .planned,.map-body .hint {fill:var(--map-text);color:var(--map-text)}
+.map-body .planned circle {fill:var(--gray-100);stroke:var(--gray-500);stroke-width:1.2}
+.library .map-body a,.library .map-body a:visited {fill:var(--color-link);color:var(--color-link);cursor:pointer}
+.map-body .map-tree a:is(:focus-visible,:hover) rect {fill:var(--map-tint)}
+.map-body .map-tree a:is(:focus-visible,:hover) text {text-decoration:underline;text-underline-offset:.25em}
+.map-body .map-tree a:focus-visible {outline:none}
+.map-body .map-tree a:focus-visible rect {stroke:var(--color-link);stroke-width:1.5}
+.map-list {display:none}
+.map-sr {position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;white-space:nowrap}
+#zoom.map-large {width:min(82rem,96vw);max-height:94dvh}
+#zoom.map-large .pane {container-type:inline-size}
+#zoom.map-large header {gap:.25rem}
+#zoom.map-large #zoom-label {min-width:0}
+#zoom.map-large .map-body {max-width:none;overflow:visible}
+@container (width < 704px){
+  .map-body .map-tree {display:none}
+  .map-head {gap:.75rem;margin-bottom:.25rem}
+  .map-head .key,.map-head .map-expand {font-size:.8125rem}
+  .map-body .map-list {display:block;position:relative;padding:0 0 0 .25rem}
+  .map-list>strong {display:inline-block;position:relative;z-index:1;background:var(--map-tint);border:1px solid var(--color-link);border-radius:5px;padding:.4rem 1rem;font-weight:600}
+  .limb {position:relative;margin-left:1rem;padding:1rem 0 0 1.5rem}
+  .limb::before {content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--map-rule)}
+  .limb:last-child::before {bottom:auto;height:2rem}
+  .limb::after {content:"";position:absolute;top:2rem;left:0;width:1.25rem;border-top:1px solid var(--map-rule)}
+  .limb-label {display:flex;align-items:center;flex-wrap:wrap;gap:.125rem .6rem;min-height:2rem}
+  .limb-label strong {font-weight:600}
+  .limb-label span {color:var(--map-text);font-size:.8125rem}
+  .limb-label .concept {width:1.5rem;height:1.375rem}
+  .library .limb ul {display:flex;flex-wrap:wrap;gap:0 .875rem;list-style:none;margin:0;padding:0 0 0 .25rem}
+  .library .limb ul li {margin:0;padding:0;display:flex}
+  .library .limb li>:first-child {display:flex;gap:.375rem;align-items:center;min-height:44px;font-size:.9375rem;line-height:1.45;text-decoration:none}
+  .limb li a:is(:focus-visible,:hover) {text-decoration:underline}
+  .library .book-article .limb li::before {display:none}
+}
+@container (width < 388px){
+  .map-head {gap:.6rem}
+  .map-head .key {gap:.24rem}
+  .library .knowledge-map h2 {font-size:1rem}
+  .library .limb ul {gap:0 .625rem;padding:0}
+  .library .limb li>:first-child {font-size:.875rem;gap:.28rem}
+}
+@container (width < 312px){
+  .map-head .map-expand {padding-left:0}
+  .limb {padding-left:1rem;margin-left:.5rem}
+  .limb::after {width:.75rem}
+  .limb-label {gap:.375rem}
+  .limb-label span {font-size:.75rem}
+}
+@container (528px <= width < 704px){
+  .limb {display:grid;grid-template-columns:13rem 1fr;align-items:center;padding:1rem 0 0 1.75rem}
+  .limb-label {display:grid;grid-template-columns:1.5rem 1fr;gap:.25rem .65rem}
+  .limb-label span {grid-column:2}
+  .limb::after {top:2.3rem}
+  .limb:last-child::before {height:2.3rem}
+  .library .limb ul {gap:0 .85rem;padding:0}
+}
+@container (width < 704px){
+  #zoom.map-large .map-list>strong {font-size:calc(1.1rem * var(--map-scale))}
+  #zoom.map-large .limb-label strong {font-size:calc(1.1rem * var(--map-scale))}
+  #zoom.map-large .limb-label span {font-size:calc(.9rem * var(--map-scale))}
+  #zoom.map-large .limb li>:first-child {font-size:calc(1rem * var(--map-scale))}
+  #zoom.map-large .limb {display:block}
+  #zoom.map-large .limb::after {top:2rem}
+  #zoom.map-large .limb:last-child::before {height:2rem}
+  #zoom.map-large .limb-label {display:flex}
+  #zoom.map-large .limb-label span {flex-basis:100%;margin-bottom:.35rem}
+}
+@media print {
+  .map-head .map-expand,.map-body .map-list {display:none}
+  .map-body .map-tree {display:block;min-width:0}
+  .map-body {overflow:visible}
+}
