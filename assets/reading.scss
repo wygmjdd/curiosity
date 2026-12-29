@@ -36,8 +36,12 @@ button:hover { text-decoration: underline; text-underline-offset: .2em; }
   align-self: start;
   overflow: auto;
   .brand { display: block; font-size: 1.31rem; }
-  p { color: var(--gray-500); margin: .5rem 0 1rem; line-height: 1.45; }
+  p { color: var(--gray-500); margin: .5rem 0 0; line-height: 1.45; }
   a { color: inherit; display: block; line-height: 1.45; }
+  .personal-home {
+    display: flex; align-items: center; gap: .5em; width: fit-content;
+    min-height: 2.75rem; margin-bottom: .5rem; color: var(--color-link);
+  }
   a[aria-current], a:hover, .cross a, #results a { color: var(--color-link); }
   a[aria-current] { font-weight: 600; }
   ul { margin: 0; list-style: none; padding: 0 0 0 1.25rem; }

@@ -1,6 +1,7 @@
 <nav class="book-menu" id="menu" aria-label="图书馆目录">
   <a class="brand" href="/">{{ site.Title }}</a>
   <p>{{ site.Params.subtitle }}</p>
+  <a class="personal-home" href="https://biyego.com/"><span aria-hidden="true">←</span> 个人主页</a>
   <input id="search" type="search" autocomplete="off" aria-label="搜索文章" placeholder="搜索文章">
   <div id="results" aria-live="polite"></div>
   {{ range site.Params.topics }}
