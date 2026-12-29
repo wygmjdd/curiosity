@@ -7,7 +7,7 @@ timeZone = 'Asia/Shanghai'
 disableKinds = ['taxonomy', 'term']
 
 [params]
-  subtitle = '每一份好奇心，都可以长成一本书。'
+  subtitle = '从一个问题开始，系统地理解一个领域。'
   blog = 'https://blog.biyego.com/'
   topics = ['neural', 'memory', 'roam']
 

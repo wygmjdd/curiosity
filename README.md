@@ -1,6 +1,6 @@
 # 好奇心图书馆
 
-每一份好奇心，都可以长成一本书。
+从一个问题开始，系统地理解一个领域。
 
 [实施与验收计划](docs/superpowers/plans/2026-12-27-curiosity-v1.md) · [首版设计](docs/superpowers/specs/2026-12-27-curiosity-library-design.md) · [第一季大纲](editorial/season.md) · [写作与复核](editorial/prompt.md) · [案例出处](editorial/sources.md)
 
@@ -25,7 +25,7 @@ go mod download
 这次验收由当前 Mac 登录会话中的临时服务 `com.biyego.curiosity.preview` 提供，运行时可直接打开链接。用 `launchctl remove com.biyego.curiosity.preview` 停止。下次登录后可按上面的命令启动。
 
 1. 从[神经网络总览](http://127.0.0.1:1313/read/network/)点开知识地图，在放大图上选“激活函数”，可以直接读到 [ReLU 小节](http://127.0.0.1:1313/read/hidden/#relu)。
-2. 打开[称一份重庆小面](http://127.0.0.1:1313/read/descent/#math)，点文章上方的“知识地图”，再回首页。首页顶部会出现“继续阅读”。向下滚动进入新小节会更新位置，回翻查图会保留进度，点本文目录可以重新定位。
+2. 打开[称一份重庆小面](http://127.0.0.1:1313/read/descent/#math)，点文章上方的“知识地图”，再回首页。参考资料下方会出现“继续阅读”。向下滚动进入新小节会更新位置，回翻查图会保留进度，点本文目录可以重新定位。
 3. 试读[人类的记忆](http://127.0.0.1:1313/read/recall/)与[好奇心漫游](http://127.0.0.1:1313/topics/roam/)。按 `/` 搜索“菌席”能查到正文。导航中的[清单](data/ideas.json)可直接编辑。
 
 书签只在当前浏览器和站点地址下保存，键为 `curiosity:last-section`，内容是文章和小节标识。清除网站数据会清掉书签。站内没有登录。预计阅读时间按每分钟约 180 个汉字估算，读图和练习至少留 10 分钟。

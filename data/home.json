@@ -1,0 +1,15 @@
+{
+  "network": {
+    "title": "神经网络为什么把 3 认成了 8？",
+    "summary": "这张 28 × 28 的图里，两个标出的像素值分别是 0.8 和 0.4。用这两个数手算一次预测，再看为什么调高 3 的得分，可能让网络把 8 也认成 3。",
+    "math": "middle"
+  },
+  "neuron": {"math": "two"},
+  "hidden": {"math": "middle"},
+  "forward": {"math": "softmax"},
+  "loss": {"math": "log"},
+  "descent": {"math": "math"},
+  "backward": {"math": "paths"},
+  "sky": {"math": "fourth"},
+  "training": {"math": "one"}
+}

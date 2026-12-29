@@ -17,7 +17,7 @@
   <a class="skip" href="#main">跳到正文</a>
   <div class="mobile">
     <button id="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="展开目录">☰</button>
-    <a href="/">{{ site.Title }}</a>
+    <a href="/">{{ site.Title }}{{ if .IsHome }}<small>{{ site.Params.subtitle }}</small>{{ end }}</a>
   </div>
   <div class="container">
     {{ partial "menu.html" . }}

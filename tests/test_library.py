@@ -8,7 +8,8 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 
 from scripts import weekly
-from scripts.library import Book, approved, digest, record, select, validate_manifest, visible, weekly_issues
+from scripts.library import (Book, approved, digest, home_details, record, select, validate_manifest,
+                             visible, weekly_issues)
 
 
 def sample(slug, order, chapter, topic='neural', season=1):
@@ -23,6 +24,27 @@ class LibraryTest(unittest.TestCase):
         self.monday = dt.date(2026, 12, 28)
         self.books = [sample('network', 1, 1), sample('pixels', 2, 2),
                       sample('whale', 7, 1, 'roam'), sample('sky', 14, 2, 'roam')]
+
+    def test_home_details(self):
+        body = '''## 预测 {#predict}
+![个人照片](fog.jpg)
+![计算流程](abcd.svg)
+[正文链接](https://example.org/body)
+## 像素 {#pixels}
+![两格 [0.8, 0.4]](three.png)
+## 参考资料 {#refs}
+[图源](https://blog.biyego.com/notes/)
+[数据](https://example.org/data)
+[教材](https://example.org/book_(2026))
+[论文](https://example.org/paper)
+'''
+        details = home_details(body)
+        self.assertEqual(details['cover'], dict(file='three.png', alt='两格 [0.8, 0.4]', section='pixels'))
+        self.assertEqual(details['sources'], [dict(title='数据', url='https://example.org/data'),
+                                             dict(title='教材', url='https://example.org/book_(2026)')])
+        flow = home_details(body.split('## 像素')[0])
+        self.assertEqual(flow['sources'], [])
+        self.assertEqual(flow['cover'], dict(file='abcd.svg', alt='计算流程', section='predict'))
 
     def test_schedule(self):
         first = select(self.books, [], self.saturday)

@@ -247,6 +247,27 @@ def weekly_issues(day, root=ROOT, *, online=False):
     return archive
 
 
+def home_details(body):
+    # Prefer the explanatory graphic over a personal photo or a generated flowchart.
+    image = re.search(r'^!\[(.+?)\]\(([a-z0-9-]+\.(?:png|webp))\)', body, re.M)
+    if not image:
+        image = re.search(r'^!\[(.+?)\]\(([a-f0-9]+\.svg)\)', body, re.M)
+    cover = None
+    if image:
+        headings = HEADING.findall(body, 0, image.start())
+        cover = dict(file=image[2], alt=image[1], section=headings[-1][1] if headings else '')
+
+    refs = body.partition('{#refs}')[2]
+    sources = []
+    for title, url in re.findall(r'(?<!!)\[([^\]\n]+)\]\((https://(?:[^\s()]|\([^\s()]*\))+)\)', refs):
+        if url.startswith(('https://biyego.com/', 'https://blog.biyego.com/')):
+            continue
+        sources.append(dict(title=title, url=url))
+        if len(sources) == 2:
+            break
+    return dict(cover=cover, sources=sources)
+
+
 def stage(content, entries, issues):
     active = {book.slug: book for book, row in entries}
     sources = {src for b in active.values() for src in diagrams.FENCE.findall(b.body)}
@@ -310,6 +331,7 @@ def stage(content, entries, issues):
         fields.update(date=row['date'], key=b.slug, minutes=max(10, minutes), links=links,
                       revision=b.meta.get('revision', ''), hasmap='{{< map >}}' in b.body,
                       landmarks=[{'id': k, 'title': v} for k, v in b.anchors.items()])
+        fields.update(home_details(body))
         write(f'read/{b.slug}/index.md', fields, body)
 
 

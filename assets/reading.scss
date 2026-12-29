@@ -37,7 +37,7 @@ button:hover { text-decoration: underline; text-underline-offset: .2em; }
   align-self: start;
   overflow: auto;
   .brand { display: block; font-size: 1.31rem; }
-  p { color: var(--gray-500); margin: .5rem 0 0; line-height: 1.45; }
+  p { color: var(--gray-500); margin: .5rem 0 0; line-height: 1.6; text-wrap: balance; }
   a { color: inherit; display: block; line-height: 1.45; }
   .site-links { margin-bottom: .5rem; }
   .site-links a { display: flex; align-items: center; gap: .5em; min-height: 2.75rem; }
@@ -87,9 +87,6 @@ button:hover { text-decoration: underline; text-underline-offset: .2em; }
   #outline { font-size: .9rem; border-bottom: 1px solid var(--gray-200); margin: -.6rem 0 1.5rem; padding: .6rem 0; }
   #outline ol { margin: 0; padding-left: 1.5rem; }
   #outline a { display: inline-block; padding: .25rem 0; }
-  .home-featured__meta { flex-wrap: wrap; }
-  .home-featured__meta a { color: inherit; }
-  .home-featured h3 a:visited, .home-recent__title:visited { color: var(--body-font-color); }
 }
 .illustration {
   margin: 1.5rem 0; text-align: center; max-width: 100%; overflow-x: auto;
@@ -116,6 +113,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .book-menu .brand, .book-menu > p, .mobile:has([aria-expanded=false]) + .container .book-menu { display: none; }
   .mobile { display: flex; align-items: center; gap: .5rem; padding: .25rem .5rem; }
   .mobile a, .mobile button { color: inherit; }
+  .mobile small { display: block; margin-top: .25rem; color: var(--gray-500); line-height: 1.4; }
   .mobile button, .topic-row button { width: 44px; height: 44px; font-size: 1.2rem; }
   #search { min-height: 44px; font-size: 1rem; }
   .book-menu a, .article-nav a, .markdown #outline a { min-height: 44px; display: flex; align-items: center; }
@@ -127,7 +125,6 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 @media (max-width: 24rem) {
   .markdown .article-meta { gap: .3rem .7rem; }
-  .home-featured__meta span { display: none; }
 }
 @media print {
   .mobile, .book-menu, button:not(:has(img)) { display: none; }

@@ -1,40 +1,68 @@
 {{ define "main" }}
 {{ $articles := (where site.RegularPages "Section" "read").ByDate.Reverse }}
-<section class="home-overview">
-  <h1>{{ site.Title }}</h1>
-  <p class="home-overview__lede">{{ site.Params.subtitle }}</p>
-  <div class="home-overview__meta">
-    <span>{{ len $articles }} 篇文章</span><a href="/topics/">按专题浏览</a>
-    {{ with site.GetPage "/weekly" }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+{{ with index $articles 0 }}
+  {{ $article := . }}
+  {{ $topic := index hugo.Data.topics .Params.topic }}
+  {{ $lead := index hugo.Data.home .Params.key | default dict }}
+  <div class="home-heading">
+    <div class="home-subject">
+      <a href="/topics/{{ .Params.topic }}/">{{ $topic.title }}</a>
+      {{ if ne .Params.topic "roam" }}<span>第 {{ .Params.chapter }} 篇</span>{{ end }}
+    </div>
+    <nav aria-label="浏览"><a href="/topics/">按专题浏览</a><a href="/read/">全部文章</a></nav>
   </div>
-  <div id="bookmark"></div>
-</section>
-<section class="home-recent">
-  <div class="home-section-heading"><h2>最近更新</h2><a href="/read/">全部文章</a></div>
-  {{ with index $articles 0 }}
-    <article class="home-featured">
-      <p class="home-featured__meta"><time>{{ .Date.Format "2006.01.02" }}</time> · {{ partial "subject.html" . }} <span>· 约 {{ .Params.minutes }} 分钟读完</span></p>
-      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-      <p class="home-featured__summary">{{ .Params.summary }}</p>
-      <a class="home-featured__more" href="{{ .RelPermalink }}">阅读全文 →</a>
-    </article>
-  {{ end }}
-  <ol class="home-recent__list">
-    {{ range first 3 (after 1 $articles) }}
-      <li><time>{{ .Date.Format "2006.01.02" }}</time><a class="home-recent__title" href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+  <article class="home-featured">
+    <h1><a href="{{ .RelPermalink }}">{{ $lead.title | default .Title }}</a></h1>
+    <p class="article-meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+      <span>约 {{ .Params.minutes }} 分钟</span><span>AI 撰写</span>
+    </p>
+    <p class="home-summary">{{ $lead.summary | default .Params.summary }}</p>
+    {{ with .Params.cover }}
+      {{ $image := $article.Resources.GetMatch .file }}
+      <a class="home-diagram" href="{{ $article.RelPermalink }}{{ with .section }}#{{ . }}{{ end }}">
+        <img src="{{ $image.RelPermalink }}" alt="{{ .alt }}" fetchpriority="high"
+          {{ if strings.HasSuffix .file ".svg" }}class="diagram"{{ else }}width="{{ $image.Width }}" height="{{ $image.Height }}"{{ end }}>
+      </a>
     {{ end }}
-  </ol>
-</section>
-{{ with site.GetPage "/weekly" }}
+    <nav aria-label="阅读文章">
+      <a href="{{ .RelPermalink }}" title="{{ .Title }}">阅读全文 →</a>
+      {{ with $topic.map }}
+        {{ with site.GetPage (printf "/read/%s" .) }}
+          {{ if .Params.hasmap }}<a href="{{ .RelPermalink }}#map">知识地图</a>{{ end }}
+        {{ end }}
+      {{ end }}
+      {{ with $lead.math }}<a href="{{ $article.RelPermalink }}#{{ . }}">手算示例</a>{{ end }}
+    </nav>
+  </article>
+  <div class="home-sources">
+    <span>参考资料</span>
+    {{ range .Params.sources }}<a href="{{ .url }}">{{ .title }}</a>{{ end }}
+    <a href="{{ .RelPermalink }}#refs">查看全部 →</a>
+  </div>
+{{ end }}
+<div id="bookmark"></div>
+{{ with after 1 $articles }}
   <section class="home-recent">
-    <div class="home-section-heading"><h2>{{ .Title }}</h2><a href="{{ .RelPermalink }}">全部 {{ len .Pages }} 期</a></div>
-    {{ with index .Pages.ByDate.Reverse 0 }}
-      <article class="home-featured">
-        <time class="home-featured__meta" datetime="{{ .Params.key }}">{{ .Date.Format "2006.01.02" }}</time>
-        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-        <p class="home-featured__summary">{{ .Params.summary }}</p>
-      </article>
-    {{ end }}
+    <div class="home-heading"><h2>最近更新</h2><a href="/read/">全部 {{ len $articles }} 篇 →</a></div>
+    {{ template "home-list" . }}
   </section>
 {{ end }}
+{{ with site.GetPage "/weekly" }}
+  <section class="home-recent">
+    <div class="home-heading"><h2>{{ .Title }}</h2><a href="{{ .RelPermalink }}">全部 {{ len .Pages }} 期 →</a></div>
+    {{ template "home-list" .Pages.ByDate.Reverse }}
+  </section>
+{{ end }}
+{{ end }}
+
+{{ define "home-list" }}
+<ol class="home-recent__list">
+  {{ range first 3 . }}
+    <li>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    </li>
+  {{ end }}
+</ol>
 {{ end }}
