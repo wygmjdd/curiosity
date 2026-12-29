@@ -6,7 +6,6 @@
   <div class="home-overview__meta">
     <span>{{ len $articles }} 篇文章</span><a href="/topics/">按专题浏览</a>
     {{ with site.GetPage "/weekly" }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
-    <a href="{{ site.Params.blog }}">个人博客</a>
   </div>
   <figure class="home-overview__visual">
     <img src="/images/fog.jpg" alt="从巫溪县城往山上看，雾横在山腰" width="1080" height="810" fetchpriority="high">
