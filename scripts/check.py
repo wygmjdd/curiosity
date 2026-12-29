@@ -39,18 +39,25 @@ def check(folder):
                 raise ValueError(f'{name} 缺少文件 {url}')
             if parsed.fragment and unquote(parsed.fragment) not in pages[path].ids:
                 raise ValueError(f'{name} 锚点失效 {url}')
-    published = {p for p in pages if p.startswith('/read/') and p != '/read/'}
+    daily = {p for p in pages if p.startswith('/read/') and p != '/read/'}
+    weekly = {p for p in pages if p.startswith('/weekly/') and p != '/weekly/'}
+    published = daily | weekly
     index = {x['url'] for x in json.loads((folder / 'index.json').read_text())}
     feed = {urlsplit(x.text).path for x in ElementTree.parse(folder / 'index.xml').findall('.//item/link')}
     sitemap = {urlsplit(x.text).path for x in ElementTree.parse(folder / 'sitemap.xml').findall('.//{*}loc')}
-    if not published or published != index or published != feed or set(pages) - sitemap - {'/404.html'}:
+    if not daily or published != index or published != feed or set(pages) - sitemap - {'/404.html'}:
         raise ValueError(f'页面、搜索、RSS 或站点地图不一致 {published ^ index} {published ^ feed} {set(pages) - sitemap}')
     manifest = folder / 'releases.json'
+    archive = folder / 'weekly.json'
+    if weekly or archive.exists():
+        dates = json.loads(archive.read_text())
+        if weekly != {f'/weekly/{stamp}/' for stamp in dates}:
+            raise ValueError('周刊归档和实际页面不一致')
     if manifest.exists():
         expected = {'/read/' + x['id'] + '/' for x in json.loads(manifest.read_text())}
-        if published != expected:
+        if daily != expected:
             raise ValueError('发布清单和实际页面不一致')
-    print(f'检查通过，{len(pages)} 页、{len(published)} 篇、站内链接、搜索、RSS 和站点地图')
+    print(f'检查通过，{len(pages)} 页、{len(daily)} 篇、{len(weekly)} 期周刊、站内链接、搜索、RSS 和站点地图')
 
 
 if __name__ == '__main__':

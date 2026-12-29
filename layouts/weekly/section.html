@@ -1,0 +1,13 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+<p>每周由 AI 整理新模型、开源工具和行业动态，附上原文和实践建议。嘟嘟的试用笔记见<a href="{{ site.Params.blog }}docs/hubs/ai-hao-qi-ji/">《AI好奇记》</a>。</p>
+{{ range .Pages.ByDate.Reverse }}
+  <article class="weekly-entry">
+    <time datetime="{{ .Params.key }}">{{ .Date.Format "2006.01.02" }}</time>
+    <div>
+      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <p>{{ .Params.summary }}</p>
+    </div>
+  </article>
+{{ end }}
+{{ end }}

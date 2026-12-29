@@ -1,6 +1,9 @@
 name: 好奇心图书馆日更
 
 on:
+  push:
+    branches: [main]
+    paths: ['data/weekly.json', 'ai-curiosity/**']
   schedule:
     - cron: '17 22 * * *' # 上海 06:17
   workflow_dispatch:
@@ -9,6 +12,10 @@ on:
         description: '首次从空清单开始（仅当清单返回 404）'
         type: boolean
         default: false
+      weekly:
+        description: '本期 AI 好奇周刊 JSON，由本地周日任务提供'
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -48,7 +55,7 @@ jobs:
             --output previous.json --write-out '%{http_code}' \
             "https://ai.biyego.com/releases.json?run=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}")
           if [[ "$status" == 200 ]]; then
-            python scripts/library.py release --previous previous.json
+            python scripts/library.py release --previous previous.json --online-weekly
           elif [[ "$status" == 404 && "$FIRST" == true ]]; then
             python scripts/library.py release --first
           else

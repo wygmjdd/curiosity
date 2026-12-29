@@ -17,10 +17,11 @@ from dataclasses import dataclass
 from zoneinfo import ZoneInfo
 
 if __package__:
-    from . import diagrams, check
+    from . import diagrams, check, weekly
 else:
     import diagrams
     import check
+    import weekly
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / '.build'
@@ -230,7 +231,23 @@ def visible(books, previous, day, preview):
     return [(by_id[r['id']], r) for r in rows]
 
 
-def stage(content, entries):
+def weekly_issues(day, root=ROOT, *, online=False):
+    archive = weekly.published() if online else {}
+    # The skill also saves unselected reports in ai-curiosity/.
+    catalog = json.loads((root / 'data/weekly.json').read_text())
+    for stamp, info in catalog.items():
+        if weekly.issue_date(stamp) <= day:
+            archive[stamp] = weekly.local_issue(root, stamp, info)
+    if online:
+        weekly.merge(archive, weekly.dispatch_input(), day)
+    for stamp, info in archive.items():
+        if weekly.issue_date(stamp) > day:
+            raise ValueError(f'线上周刊日期晚于构建日 {stamp}')
+        weekly.validate_issue(stamp, info)
+    return archive
+
+
+def stage(content, entries, issues):
     active = {book.slug: book for book, row in entries}
     sources = {src for b in active.values() for src in diagrams.FENCE.findall(b.body)}
     vertical = {s: diagrams.compact(s) for s in sources if s.startswith('flowchart ')}
@@ -254,6 +271,18 @@ def stage(content, entries):
     write('read/_index.md', {'title': '全部文章'})
     write('topics/_index.md', {'title': '全部专题'})
     write('ideas.md', {'title': '好奇心清单', 'layout': 'ideas'})
+    for stamp, issue in issues.items():
+        body = issue['body']
+        landmarks = []
+        for heading, anchor in weekly.SECTIONS.items():
+            title = heading.replace('候选素材', '本周清单')
+            body = re.sub(f'^## {heading}[ \t]*$', f'## {title} {{#{anchor}}}', body, flags=re.M)
+            landmarks.append({'id': anchor, 'title': title.split('、', 1)[1]})
+        fields = dict(title=issue['title'], summary=issue['summary'], date=stamp,
+                      key=stamp, landmarks=landmarks)
+        write(f'weekly/{stamp}.md', fields, body)
+    if issues:
+        write('weekly/_index.md', {'title': 'AI 好奇周刊'})
     for key in TOPICS:
         if any(b.meta['topic'] == key for b in active.values()):
             write(f'topics/{key}/_index.md', {'title': topics[key]['title'], 'topic': key})
@@ -284,7 +313,7 @@ def stage(content, entries):
         write(f'read/{b.slug}/index.md', fields, body)
 
 
-def build(entries, mode, base):
+def build(entries, mode, base, day, *, online_weekly=False):
     if not entries:
         raise ValueError('当前没有可供展示的核准稿')
     output = BUILD / mode
@@ -294,13 +323,16 @@ def build(entries, mode, base):
     work = Path(tempfile.mkdtemp(prefix=mode + '-', dir=BUILD))
     dest = work / 'site'
     try:
-        stage(work / 'content', entries)
+        issues = weekly_issues(day, online=online_weekly)
+        stage(work / 'content', entries, issues)
         hugo = Path(sys.executable).with_name('hugo')
         subprocess.run([str(hugo) if hugo.exists() else 'hugo', '--contentDir', str(work / 'content'),
                         '--destination', str(dest), '--baseURL', base, '--buildFuture'],
                        cwd=ROOT, check=True)
         if mode == 'release':
             (dest / 'releases.json').write_text(json.dumps([row for _, row in entries], indent=2) + '\n')
+        if issues:
+            (dest / 'weekly.json').write_text(json.dumps(issues, ensure_ascii=False) + '\n')
         check.check(dest)
         tmp = work / 'next'
         tmp.symlink_to(dest)
@@ -321,6 +353,7 @@ def main():
     release = modes.add_parser('release')
     release.add_argument('--base', default='https://ai.biyego.com/')
     release.add_argument('--day', type=dt.date.fromisoformat, default=today())
+    release.add_argument('--online-weekly', action='store_true', help='从 Pages 恢复周刊并接收本次投稿')
     source = release.add_mutually_exclusive_group(required=True)
     source.add_argument('--first', action='store_true')
     source.add_argument('--previous', type=Path)
@@ -333,7 +366,8 @@ def main():
         previous = []
         if not preview and args.previous:
             previous = validate_manifest(json.loads(args.previous.read_text()), day)
-        build(visible(inventory(), previous, day, preview), args.mode, args.base)
+        build(visible(inventory(), previous, day, preview), args.mode, args.base, day,
+              online_weekly=not preview and args.online_weekly)
 
 
 if __name__ == '__main__':

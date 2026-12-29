@@ -20,6 +20,11 @@
       </ul>
     {{ end }}
   {{ end }}
+  {{ with site.GetPage "/weekly" }}
+    <div class="topic-row">
+      <a href="{{ .RelPermalink }}" {{ if eq $.Section "weekly" }}aria-current="{{ if $.IsSection }}page{{ else }}true{{ end }}"{{ end }}>{{ .Title }}<span>（{{ len .Pages }}）</span></a>
+    </div>
+  {{ end }}
   <div class="topic-row"><a href="/ideas/">好奇心清单<span>（{{ len hugo.Data.ideas }}）</span></a></div>
   <div class="cross"><a href="{{ site.Params.blog }}">嘟嘟的个人博客</a><a href="/index.xml">RSS</a></div>
 </nav>

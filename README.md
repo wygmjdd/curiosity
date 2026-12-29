@@ -30,6 +30,28 @@ go mod download
 
 书签只在当前浏览器和站点地址下保存，键为 `curiosity:last-section`，内容是文章和小节标识。清除网站数据会清掉书签。站内没有登录。预计阅读时间按每分钟约 180 个汉字估算，读图和练习至少留 10 分钟。
 
+## AI 好奇周刊
+
+本机 Orca 任务「AI 好奇周刊 · 周日采集与发布」每周日 20:00（上海时间）在这个工作区开启新会话。错过时间后可在 12 小时内补跑一次。需要 Mac 上的 Orca 调度服务、已登录的 Codex、联网能力和本机技能。补跑时仍取上一周的周一至周日，记录实际采集时刻。手工采集也可以从本仓库发起。
+
+```text
+$ai-curiosity-radar 整理最近 7 天的 AI 好奇记，和 ai-curiosity/ 中的往期及个人博客去重。保留四个模块、六列素材表、统计范围、采集时刻和原文链接，用面向读者的口吻，保存到 ai-curiosity/YYYY-MM-DD.md。另给本期拟一个问题式标题和一句摘要。
+```
+
+核对内容后，在 [周刊目录](data/weekly.json) 以窗口截止日为键填写 `title` 和 `summary`。正文沿用技能的 Markdown，网页把「候选素材」排成可展开的「本周清单」。
+
+首次接入时将栏目、存档和工作流部署到默认分支，并用 `gh auth login --hostname github.com --git-protocol ssh --skip-ssh-key --web` 登录有该仓库 Actions 运行权限的账号。
+
+周日任务先运行 `.venv/bin/python scripts/library.py preview`，检查[本地周刊](http://127.0.0.1:1313/weekly/)的目录、来源和正文，再用下列命令把同一份已检查稿件交给 [Pages 流程](.github/workflows/pages.yml)。手工补跑时把日期换成本期周日。
+
+```sh
+.venv/bin/python scripts/weekly.py YYYY-MM-DD
+```
+
+命令通过 `workflow_dispatch` 提交这一期的标题、摘要和 Markdown，后续每期无需推送 Git。通过返回的运行链接查看进度，核对线上 `/weekly/YYYY-MM-DD/`、目录、搜索和 RSS 后确认发布。缺少权限或构建失败时保留本地稿件，修复后可用同一日期重试。同日同稿合并为一期，同日不同稿会报错。
+
+线上按日重建时，`--online-weekly` 从上次成功部署的 `/weekly.json` 读回已发布周刊，并核对线上搜索索引。仓库里已到期的周刊作为历史存档与人工订正来源。`releases.json` 只记录每日科普。周刊按截止日倒序排列，与每日科普共用搜索、RSS 和站点地图。
+
 ## 稿件、备稿与订正
 
 文章放在 `manuscripts/<id>/index.md`，以 [network](manuscripts/network/index.md) 和 [descent](manuscripts/descent/index.md) 为例。目录名决定固定链接。开头用 TOML 列出标题、摘要、专题、季、篇序、分组、候选顺序和推荐理由。二级标题带固定英文锚点，正文用 `[概念](book:hidden#relu)`。相关目标可见时自动出现链接、推荐和地图节点。地图数据在 [topics.json](data/topics.json)，总览中插入 `{{< map >}}`。图片放在同目录，用相对文件名引用。流程图写成 Mermaid 代码块，下一段解释图意。横向图会另排手机竖版，图注宜用节点名称指路。

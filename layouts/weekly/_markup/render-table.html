@@ -1,0 +1,50 @@
+{{ $head := index .THead 0 }}
+{{ if eq (index $head 0).Text "类别" }}
+  {{- $categories := slice -}}
+  {{- $groups := newScratch -}}
+  {{- range .TBody -}}
+    {{- $category := (index . 0).Text | plainify -}}
+    {{- $categories = $categories | append $category -}}
+    {{- $item := dict "name" (index . 1).Text "change" (index . 2).Text "task" (index . 3).Text
+                     "status" (index . 4).Text "source" (index . 5).Text -}}
+    {{- if not (in $item.source "href=\"https://") -}}
+      {{- errorf "%s 的 %s 缺少原文链接" $.Page.File.Path ($item.name | plainify) -}}
+    {{- end -}}
+    {{- $groups.Add $category (slice $item) -}}
+  {{- end -}}
+  {{ range uniq $categories }}
+    {{ $items := $groups.Get . }}
+    <details class="weekly-group">
+      <summary>
+        <strong>{{ . }}</strong><small>{{ len $items }} 条</small>
+        <span>{{ range $i, $item := first 3 $items }}{{ if $i }}、{{ end }}{{ $item.name | plainify }}{{ end }}{{ if gt (len $items) 3 }}…{{ end }}</span>
+      </summary>
+      {{ range $items }}
+        <article class="weekly-entry">
+          <div>
+            <h3>{{ .name }}</h3>
+            <small>{{ .status }}</small>
+          </div>
+          <div>
+            <p>{{ .change }}</p>
+            <p><strong>实践方向</strong>　{{ .task }}</p>
+            <small>{{ .source }}</small>
+          </div>
+        </article>
+      {{ end }}
+    </details>
+  {{ end }}
+{{ else }}
+  {{ range .TBody }}
+    <div class="weekly-entry">
+      <strong>{{ (index . 0).Text }}</strong>
+      <div>
+        {{ range $i, $cell := . }}
+          {{ if $i }}
+            <p>{{ if gt (len $head) 2 }}<small>{{ (index $head $i).Text }}</small>　{{ end }}{{ $cell.Text }}</p>
+          {{ end }}
+        {{ end }}
+      </div>
+    </div>
+  {{ end }}
+{{ end }}

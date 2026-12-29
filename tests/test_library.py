@@ -1,8 +1,14 @@
 import datetime as dt
+import json
+import os
+from pathlib import Path
+import tempfile
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError
 
-from scripts.library import Book, approved, digest, record, select, validate_manifest, visible
+from scripts import weekly
+from scripts.library import Book, approved, digest, record, select, validate_manifest, visible, weekly_issues
 
 
 def sample(slug, order, chapter, topic='neural', season=1):
@@ -95,3 +101,64 @@ class LibraryTest(unittest.TestCase):
         self.assertEqual([row['id'] for row in sunday], ['network', 'whale'])
         monday = select(self.books, sunday, self.monday)
         self.assertEqual(monday[-1], select(self.books, published, self.monday)[-1])
+
+    def test_weekly_only_selects_listed_issues_by_day(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'data').mkdir()
+            reports = root / 'ai-curiosity'
+            reports.mkdir()
+            (reports / '2026-12-20.md').write_text('未选用的素材')
+            issue = reports / '2026-12-27.md'
+            issue.write_text('## 一、先看这几件事\n[原文](https://example.org/)\n'
+                             '## 二、候选素材\n## 三、深读与实践建议\n## 四、覆盖与缺口\n')
+            info = {'title': '本周发布', 'summary': '本周摘要'}
+            (root / 'data/weekly.json').write_text(json.dumps({'2026-12-27': info}))
+            self.assertEqual(weekly_issues(self.saturday, root), {})
+            self.assertEqual(weekly_issues(self.sunday, root),
+                             {'2026-12-27': dict(info, body=issue.read_text())})
+            self.assertIn('## 二、候选素材', issue.read_text())
+            issue.write_text('## 一、先看这几件事\n草稿')
+            with self.assertRaises(ValueError):
+                weekly_issues(self.monday, root)
+
+    def test_sunday_dispatch_survives_daily_rebuild(self):
+        stamp = self.sunday.isoformat()
+        issue = dict(title='本周有什么变化？', summary='本周摘要', body=(
+            '本周采集截至周日 20:30（北京时间）。\n'
+            '## 一、先看这几件事\n[要点](https://example.org/news)\n'
+            '## 二、候选素材\n'
+            '| 类别 | 项目或事件 | 具体变化 | 实践方向 | 日期／状态 | 来源 |\n'
+            '| --- | --- | --- | --- | --- | --- |\n'
+            '| 工具与开源 | 工具 | 新版 | 试用 | 12/27 | [项目](https://example.org/tool) |\n'
+            '## 三、深读与实践建议\n[实践](https://example.org/test)\n'
+            '## 四、覆盖与缺口\n资料范围\n'))
+        incoming = {stamp: issue}
+        with tempfile.TemporaryDirectory() as tmp:
+            event = Path(tmp) / 'event.json'
+            event.write_text(json.dumps({'inputs': {'weekly': json.dumps(incoming)}}))
+            with patch.dict(os.environ, GITHUB_EVENT_NAME='workflow_dispatch', GITHUB_EVENT_PATH=str(event)):
+                with patch.object(weekly, 'published', return_value={}):
+                    archive = weekly_issues(self.sunday, online=True)
+                self.assertEqual(archive[stamp], issue)
+                with patch.object(weekly, 'published', return_value=archive.copy()):
+                    self.assertEqual(weekly_issues(self.sunday, online=True), archive)
+                    os.environ['GITHUB_EVENT_NAME'] = 'schedule'
+                    self.assertEqual(weekly_issues(self.monday, online=True), archive)
+        with self.assertRaisesRegex(ValueError, '不同'):
+            weekly.merge(archive, json.dumps({stamp: dict(issue, title='覆盖旧稿')}), self.sunday)
+        with self.assertRaisesRegex(ValueError, '周日'):
+            weekly.merge({}, json.dumps(incoming), self.saturday)
+        missing_source = issue['body'].replace('[项目](https://example.org/tool)', '无来源')
+        with self.assertRaisesRegex(ValueError, 'HTTPS'):
+            weekly.validate_submission(stamp, dict(issue, body=missing_source), self.sunday)
+
+    def test_weekly_archive_cannot_disappear(self):
+        missing = HTTPError('https://ai.biyego.com/weekly.json', 404, 'Not found', {}, None)
+        with patch.object(weekly, 'read_site', side_effect=[[{'url': '/read/network/'}], missing]):
+            self.assertEqual(weekly.published(), {})
+        pages = [{'url': '/weekly/2026-12-27/'}]
+        with patch.object(weekly, 'read_site', side_effect=[pages, missing]), self.assertRaises(HTTPError):
+            weekly.published()
+        with patch.object(weekly, 'read_site', side_effect=[pages, {}]), self.assertRaises(ValueError):
+            weekly.published()

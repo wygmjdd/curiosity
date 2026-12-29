@@ -80,7 +80,8 @@ async function showBookmark() {
     link.className = 'resume-link';
     link.href = item.url + (heading ? '#' + heading.id : '');
     link.innerHTML = '<strong>继续阅读</strong><span class="resume-source"></span><span class="resume-section"></span>';
-    link.querySelector('.resume-source').textContent = item.topic + ' · 第 ' + item.chapter + ' 篇';
+    const edition = item.chapter ? '第 ' + item.chapter + ' 篇' : item.key;
+    link.querySelector('.resume-source').textContent = item.topic + ' · ' + edition;
     link.querySelector('.resume-section').textContent = (heading?.title || item.title) + ' →';
     box.replaceChildren(link);
   } catch { /* Browsers may block storage. The recent articles are still available. */ }
@@ -111,7 +112,8 @@ function trackReading(article) {
   document.querySelector('#outline').addEventListener('click', event => {
     const link = event.target.closest('a');
     if (!link) return;
-    toggle(document.querySelector('#toggle-outline'));
+    const button = document.querySelector('#toggle-outline');
+    if (button) toggle(button);
     const section = document.getElementById(link.hash.slice(1));
     section.tabIndex = -1;
     section.focus({preventScroll: true});

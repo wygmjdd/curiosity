@@ -4,6 +4,7 @@ $mobile-breakpoint: 56rem;
 @import "utils";
 @import "markdown";
 @import "home";
+@import "weekly";
 
 :root { @include theme-auto; }
 body {

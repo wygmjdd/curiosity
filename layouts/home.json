@@ -1,6 +1,7 @@
 {{- $items := slice -}}
-{{- range (where site.RegularPages "Section" "read").ByDate.Reverse -}}
-  {{- $topic := (index hugo.Data.topics .Params.topic).title -}}
+{{- range (where site.RegularPages "Section" "in" (slice "read" "weekly")).ByDate.Reverse -}}
+  {{- $topic := .CurrentSection.Title -}}
+  {{- with .Params.topic }}{{ $topic = (index hugo.Data.topics .).title }}{{ end -}}
   {{- $items = $items | append (dict "url" .RelPermalink "key" .Params.key "title" .Title "topic" $topic "chapter" .Params.chapter "text" .Plain "sections" .Params.landmarks) -}}
 {{- end -}}
 {{- $items | jsonify -}}
