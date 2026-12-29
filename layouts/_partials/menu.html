@@ -1,7 +1,10 @@
 <nav class="book-menu" id="menu" aria-label="图书馆目录">
   <a class="brand" href="/">{{ site.Title }}</a>
   <p>{{ site.Params.subtitle }}</p>
-  <a class="personal-home" href="https://biyego.com/"><span aria-hidden="true">←</span> 个人主页</a>
+  <div class="site-links flex flex-wrap justify-between gap">
+    <a class="personal-home" href="https://biyego.com/"><span aria-hidden="true">←</span> 个人主页</a>
+    <a href="{{ site.Params.blog }}">个人博客 <span aria-hidden="true">→</span></a>
+  </div>
   <input id="search" type="search" autocomplete="off" aria-label="搜索文章" placeholder="搜索文章">
   <div id="results" aria-live="polite"></div>
   {{ range site.Params.topics }}
@@ -26,5 +29,5 @@
     </div>
   {{ end }}
   <div class="topic-row"><a href="/ideas/">好奇心清单<span>（{{ len hugo.Data.ideas }}）</span></a></div>
-  <div class="cross"><a href="{{ site.Params.blog }}">嘟嘟的个人博客</a><a href="/index.xml">RSS</a></div>
+  <a class="rss" href="/index.xml">RSS</a>
 </nav>
