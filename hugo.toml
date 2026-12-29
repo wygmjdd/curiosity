@@ -8,7 +8,7 @@ disableKinds = ['taxonomy', 'term']
 
 [params]
   subtitle = '每一份好奇心，都可以长成一本书。'
-  blog = 'https://biyego.com/'
+  blog = 'https://blog.biyego.com/'
   topics = ['neural', 'memory', 'roam']
 
 [outputs]
