@@ -1,6 +1,11 @@
 <nav class="book-menu" id="menu" aria-label="图书馆目录">
   <a class="brand" href="/">{{ site.Title }}</a>
-  <p>{{ site.Params.subtitle }}</p>
+  <p>
+    {{- range $i, $phrase := split site.Params.subtitle "，" -}}
+      {{- if $i }}，<br>{{ end -}}
+      {{- $phrase -}}
+    {{- end -}}
+  </p>
   <div class="site-links flex flex-wrap justify-between gap">
     <a class="personal-home" href="https://biyego.com/"><span aria-hidden="true">←</span> 个人主页</a>
     <a href="{{ site.Params.blog }}">个人博客 <span aria-hidden="true">→</span></a>

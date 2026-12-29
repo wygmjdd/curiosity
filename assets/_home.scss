@@ -116,7 +116,12 @@
     .home-featured h1 { font-size: clamp(1.45rem, 5.95vw, 1.7rem); }
     .home-featured nav { font-size: .93rem; }
     .home-summary { margin: .8rem 0; font-size: 1rem; line-height: 1.7; }
-    .home-diagram { width: 68%; max-width: 16rem; margin: .1rem auto .5rem; }
+    .home-diagram {
+      width: 85%;
+      max-width: 24rem;
+      margin: .1rem auto .5rem;
+      img { max-height: none; }
+    }
     .home-sources {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
