@@ -1,4 +1,3 @@
-/* Content-first homepage with one personal visual anchor. */
 .book-home {
   --home-muted: #667085;
   --home-rule: #e4e7ec;
@@ -42,29 +41,6 @@
   font-size: var(--font-size-smaller);
 }
 
-.book-home .home-overview__visual {
-  margin: 1.4rem 0 0;
-}
-
-.book-home .home-overview__visual img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3.8 / 1;
-  object-fit: cover;
-  object-position: center 21%;
-  border: 1px solid var(--home-rule);
-  border-radius: 2px;
-}
-
-.book-home .home-overview__visual figcaption {
-  margin-top: 0.45rem;
-  color: var(--home-muted);
-  font-size: var(--font-size-smaller);
-  text-align: right;
-  a {color: inherit;}
-}
-
 .book-home .home-recent {
   margin-bottom: 3rem;
 }
@@ -77,8 +53,7 @@
   margin-bottom: 0.65rem;
 }
 
-.book-home .home-section-heading h2,
-.book-home .home-about__title {
+.book-home .home-section-heading h2 {
   margin: 0;
   font-size: 1.15rem;
   font-weight: 600;
@@ -168,13 +143,6 @@
   line-height: 1.55;
 }
 
-.book-home .home-about__title {
-  margin-bottom: 1rem;
-  padding-bottom: 0.55rem;
-  border-bottom: 1px solid var(--home-rule);
-}
-
-
 @media screen and (max-width: $mobile-breakpoint) {
   .book-home .home-recent__list li {
     grid-template-columns: 1fr;
@@ -184,10 +152,6 @@
 
   .book-home .home-overview h1 {
     font-size: 2rem;
-  }
-
-  .book-home .home-overview__visual img {
-    aspect-ratio: 2.35 / 1;
   }
 
   .book-home .home-featured h3 {
