@@ -144,7 +144,7 @@ class LibraryTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 weekly_issues(self.monday, root)
 
-    def test_sunday_dispatch_survives_daily_rebuild(self):
+    def test_sunday_dispatch_survives_push_rebuild(self):
         stamp = self.sunday.isoformat()
         issue = dict(title='本周有什么变化？', summary='本周摘要', body=(
             '本周采集截至周日 20:30（北京时间）。\n'
@@ -165,7 +165,7 @@ class LibraryTest(unittest.TestCase):
                 self.assertEqual(archive[stamp], issue)
                 with patch.object(weekly, 'published', return_value=archive.copy()):
                     self.assertEqual(weekly_issues(self.sunday, online=True), archive)
-                    os.environ['GITHUB_EVENT_NAME'] = 'schedule'
+                    os.environ['GITHUB_EVENT_NAME'] = 'push'
                     self.assertEqual(weekly_issues(self.monday, online=True), archive)
         with self.assertRaisesRegex(ValueError, '不同'):
             weekly.merge(archive, json.dumps({stamp: dict(issue, title='覆盖旧稿')}), self.sunday)

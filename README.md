@@ -75,4 +75,6 @@ $ai-curiosity-radar 整理最近 7 天的 AI 好奇记，和 ai-curiosity/ 中�
 
 `--first` 从空清单启动，选第一个主线日。以后用 `--previous` 指定最近一次成功发布的清单。省略 `--day` 时按上海当天计算。周日只选漫游，其他日子按前置篇序选最早的可用稿。缺稿时沿用旧站，错过的稿件排到下一个合适的日子。清单错误、引用断裂、图渲染失败等会终止构建。搜索、RSS、站点地图和图片均取自同一批可见文章。
 
-[Pages 流程](.github/workflows/pages.yml) 约在上海时间每天 06:17 由默认分支调度，也能手动重试。投入使用前要配置 GitHub Pages 和 `ai.biyego.com`。首次手工运行勾选 `first`，仅在清单返回 404 时从头开始。此后优先读取线上 `/releases.json`，只上传 `.build/release` 的内容。公开仓库的源码中可以提前阅读备稿。Mac 上新增的内容进入远端默认分支后才参与线上排期。
+每次推送到 `main` 都会自动触发 [Pages 部署](.github/workflows/pages.yml)，也可以手动运行或由周日的周刊任务触发。没有触发部署的日子，备稿顺延到下一个符合排期的部署日。
+
+投入使用前要配置 GitHub Pages 和 `ai.biyego.com`。首次手工运行勾选 `first`，仅在清单返回 404 时从头开始。此后优先读取线上 `/releases.json`，只上传 `.build/release` 的内容。公开仓库的源码中可以提前阅读备稿。Mac 上新增的内容进入远端默认分支后才参与线上排期。

@@ -1,11 +1,8 @@
-name: 好奇心图书馆日更
+name: 部署好奇心图书馆
 
 on:
   push:
     branches: [main]
-    paths: ['data/weekly.json', 'ai-curiosity/**']
-  schedule:
-    - cron: '17 22 * * *' # 上海 06:17
   workflow_dispatch:
     inputs:
       first:
