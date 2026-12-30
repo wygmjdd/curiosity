@@ -36,8 +36,9 @@ button:hover { text-decoration: underline; text-underline-offset: .2em; }
   max-height: calc(100dvh - 1rem);
   align-self: start;
   overflow: auto;
-  .brand { display: block; font-size: 1.31rem; }
-  p { color: var(--gray-500); margin: .5rem 0 0; line-height: 1.6; text-wrap: balance; }
+  .brand { display: block; font-size: 1.5em; }
+  // Allow for the scrollbar in the menu's right padding.
+  > p { max-width: 15em; color: var(--gray-500); margin: .5rem -.25rem 0 0; line-height: 1.6; }
   a { color: inherit; display: block; line-height: 1.45; }
   .site-links { margin-bottom: .5rem; }
   .site-links a { display: flex; align-items: center; gap: .5em; min-height: 2.75rem; }
