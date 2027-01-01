@@ -55,3 +55,15 @@
 | 7～10 | 画出 [MCP 的两条连接](../manuscripts/mcp/index.md)，读懂[初始化](../manuscripts/mcp-init/index.md)与[工具调用](../manuscripts/mcp-tools/index.md)，在[两个本地进程](../manuscripts/mcp-stdio/index.md)之间收发七条报文。 |
 | 11～13 | 决定何时用[多个 Agent](../manuscripts/multi-agent/index.md)，区分[委派和移交](../manuscripts/handoff/index.md)，计算[并行](../manuscripts/parallel/index.md)耗时并合并结果。 |
 | 14～15 | 用[六道题](../manuscripts/agent-evals/index.md)找出总分相同的两个版本各错在哪里，最后[回放修订单](../manuscripts/agent-lab/index.md)，检验目录变化和误收。 |
+
+## 灵魂与意识第一季，旁人怎么知道我经历了什么？
+
+标题标明每篇的读法。【故事】追问谁在讲、哪些细节有记录可查、哪些说法还未经证实。【科学】读实验方法和数据，留意没测到什么。
+
+| 专题篇序 | 读到这里可以做的事 |
+| --- | --- |
+| 1 | 从[忘了内容的梦](../manuscripts/consciousness/index.md)开始，给“没做梦”和“知道做过梦”各留一格。 |
+| 2～8 | 从[庄周梦蝶](../manuscripts/butterfly-dream/index.md)读到[伊南娜下冥界](../manuscripts/innana/index.md)，找出谁还记得离开身体之后的事。 |
+| 9～10 | 对照[《外星人访谈录》](../manuscripts/alien-interview/index.md)的编者声明和书中来信，再查[“灵魂重 21 克”](../manuscripts/soul-weight/index.md)用了哪一次读数。 |
+| 11～18 | 沿[手指的触觉通路](../manuscripts/neural-signal/index.md)找信号，画出自己的盲点，比较[橡胶手实验](../manuscripts/rubber-hand/index.md)里尺子能量的和问卷要问的。 |
+| 19～22 | 给[梦里做算术的人](../manuscripts/dream-dialogue/index.md)判分，查看[濒死体验研究](../manuscripts/near-death/index.md)到底问了谁，比较[两种意识理论](../manuscripts/conscious-theories/index.md)事先做出的预测。 |

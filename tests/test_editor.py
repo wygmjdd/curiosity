@@ -152,6 +152,16 @@ class EditorTest(unittest.TestCase):
         self.assertEqual(editor.assignment(books)['options'],
                          [dict(topic='roam', season=1, chapter=1)])
 
+    def test_consciousness_title_identifies_the_source_type(self):
+        text = ARTICLE.format(order=76, topic='consciousness', chapter=1, season=1, other='recall')
+        for label in ('【科学】', '【故事】'):
+            content = text.replace('我想知道第', label + '我想知道第')
+            book = library.parse('mind', {'index.md': content.encode()})
+            self.assertTrue(book.meta['title'].startswith(label))
+        for title in ('我想知道', '【科学】', '【虚构】我想知道', '【故事】【科学】我想知道'):
+            with self.assertRaisesRegex(ValueError, '标注'):
+                library.parse('mind', {'index.md': text.replace('我想知道第 76 件事', title).encode()})
+
     def test_stock_and_sessions(self):
         self.assertIn('15 篇', self.cli('--first'))
         self.assertIn('14 篇', self.cli('--dry-run'))

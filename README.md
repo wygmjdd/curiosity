@@ -28,6 +28,7 @@ go mod download
 2. 打开[称一份重庆小面](http://127.0.0.1:1313/read/descent/#math)，点文章上方的“知识地图”，再回首页。参考资料下方会出现“继续阅读”。向下滚动进入新小节会更新位置，回翻查图会保留进度，点本文目录可以重新定位。
 3. 试读[人类的记忆](http://127.0.0.1:1313/read/recall/)与[好奇心漫游](http://127.0.0.1:1313/topics/roam/)。按 `/` 搜索“菌席”能查到正文。导航中的[清单](data/ideas.json)可直接编辑。
 4. 打开 [Agent 开发](http://127.0.0.1:1313/topics/agent/)，从[知识地图](http://127.0.0.1:1313/read/agents/#map)进入 Harness、MCP 或多 Agent 协作。用 Python 可以离线跑通[本地 MCP 通信练习](http://127.0.0.1:1313/read/mcp-stdio/#run)。
+5. 打开[灵魂与意识](http://127.0.0.1:1313/topics/consciousness/)，按标题里的【科学】或【故事】选读，或从[知识地图](http://127.0.0.1:1313/read/consciousness/#map)跳到感兴趣的问题。
 
 书签只在当前浏览器和站点地址下保存，键为 `curiosity:last-section`，内容是文章和小节标识。清除网站数据会清掉书签。站内没有登录。预计阅读时间按每分钟约 180 个汉字估算，读图和练习至少留 10 分钟。
 

@@ -19,7 +19,8 @@
     </p>
     <p class="home-summary">{{ $lead.summary | default .Params.summary }}</p>
     {{ with .Params.cover }}
-      {{ $image := $article.Resources.GetMatch .file }}
+      {{ $compact := $article.Resources.GetMatch (replace .file ".svg" "-mobile.svg") }}
+      {{ $image := $compact | default ($article.Resources.GetMatch .file) }}
       <a class="home-diagram" href="{{ $article.RelPermalink }}{{ with .section }}#{{ . }}{{ end }}">
         <img src="{{ $image.RelPermalink }}" alt="{{ .alt }}" fetchpriority="high"
           {{ if strings.HasSuffix .file ".svg" }}class="diagram"{{ else }}width="{{ $image.Width }}" height="{{ $image.Height }}"{{ end }}>

@@ -1,0 +1,6 @@
+{
+  "status": "approved",
+  "evidence": "题首【科学】和画一秒钟看脸时脑活动的情境能独立引出持续与两次点火的分歧。约 1984 汉字，rivalry、consciousness 的推荐目标与题意吻合。核 https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0268577 的 Temporal dynamics 与 Functional connectivity 两组理论预测，再查 https://www.nature.com/articles/s41586-025-08888-1 图 1、3 和 Prediction 2、3、Discussion。样本重加 120+102+34=256，每轮两个目标，0.5、1、1.5 秒三种时长，8/53≈15.1% 是人脸选择性电极中表现持续活动者的比例。区分局部持续与区域间同步，保留普遍缺少消失时点火的限定，末段任务变化标作另出的题。逐格检查表格并打开 Mermaid 横向与手机竖向图，按起点和终点分别对齐，对照 0.5、1.5 秒两行即可区分两种时间预测。",
+  "sha256": "4969cabd9393205ac5bb6ff2a6d59dd981b4ac3bc15a9be4c55fd52ff752222f",
+  "reviewer": "独立 AI 复核 · Codex（知觉与身体组）"
+}

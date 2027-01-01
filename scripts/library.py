@@ -29,7 +29,7 @@ SLUG = r'[a-z][a-z0-9-]*'
 HEADING = re.compile(r'^## (.+?) \{#(' + SLUG + r')\}$', re.M)
 CROSS_LINK = re.compile(r'\[([^\]\n]+)\]\(book:(' + SLUG + r')(?:#(' + SLUG + r'))?\)')
 ASSET = re.compile(r'[a-z0-9-]+\.(jpg|jpeg|png|webp)')
-TOPICS = ('neural', 'memory', 'agent', 'roam')
+TOPICS = ('neural', 'memory', 'agent', 'consciousness', 'roam')
 SEASON_ENDS = {('neural', 1): 10}
 
 
@@ -71,6 +71,8 @@ def parse(slug, files):
     for name in ('title', 'summary', 'part'):
         if not isinstance(meta.get(name), str) or not meta[name].strip():
             raise ValueError(f'{slug} 缺少 {name}')
+    if meta.get('topic') == 'consciousness' and not re.match(r'【(?:科学|故事)】\s*[^【\s]', meta['title']):
+        raise ValueError(f'{slug} 请在标题前标注【科学】或【故事】')
     for name in ('order', 'chapter', 'season'):
         if type(meta.get(name)) is not int or meta[name] < 1:
             raise ValueError(f'{slug} 无效的 {name}')

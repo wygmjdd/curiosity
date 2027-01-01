@@ -1,0 +1,6 @@
+{
+  "status": "approved",
+  "evidence": "只看开头就能跟上点消失后纸面是什么样的问题。核 https://www.exploratorium.edu/snacks/blind-spot 单眼演示与连线步骤，右眼固视左侧十字时黑点在颞侧，8÷tan(15°) 得 29.86 厘米。核 Spillmann 等引言、方法及 https://pubmed.ncbi.nlm.nih.gov/17034833/ 摘要，六名观察者，色框 0.05 度、纹理框 0.2 度，均为有过完整填补的框宽。桌面与手机 Mermaid 测边、配框、变宽度、观察及报告顺序相同。核 Ehinger 等图 1 和实验四，两图都连续时，改问哪幅有正交嵌片后偏好反转。两行示意只标相对位置，正文有尺寸和操作条件。",
+  "sha256": "cd87824a2713cdc90c271c4468515e506b7822fb66832206a3d829668ace98fe",
+  "reviewer": "独立 AI 复核 · 知觉与身体"
+}

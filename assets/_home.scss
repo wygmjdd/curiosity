@@ -120,7 +120,7 @@
       width: 85%;
       max-width: 24rem;
       margin: .1rem auto .5rem;
-      img { max-height: none; }
+      img:not(.diagram) { max-height: none; }
     }
     .home-sources {
       display: grid;
