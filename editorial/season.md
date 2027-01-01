@@ -67,3 +67,7 @@
 | 9～10 | 对照[《外星人访谈录》](../manuscripts/alien-interview/index.md)的编者声明和书中来信，再查[“灵魂重 21 克”](../manuscripts/soul-weight/index.md)用了哪一次读数。 |
 | 11～18 | 沿[手指的触觉通路](../manuscripts/neural-signal/index.md)找信号，画出自己的盲点，比较[橡胶手实验](../manuscripts/rubber-hand/index.md)里尺子能量的和问卷要问的。 |
 | 19～22 | 给[梦里做算术的人](../manuscripts/dream-dialogue/index.md)判分，查看[濒死体验研究](../manuscripts/near-death/index.md)到底问了谁，比较[两种意识理论](../manuscripts/conscious-theories/index.md)事先做出的预测。 |
+| 23～24 | 读[达尔文的早餐问卷](../manuscripts/breakfast-table/index.md)，分清画面有多亮和细节有多清楚，再看[瞳孔的变化](../manuscripts/mind-eye/index.md)能帮忙回答哪一问。 |
+| 25～26 | 把[海伦·凯勒的回忆](../manuscripts/keller-water/index.md)和老师的信对着读，再查[辨认盲文的实验](../manuscripts/braille/index.md)里谁做了脑扫描，谁做了磁刺激。 |
+| 27～28 | 从[庞加莱登上马车](../manuscripts/poincare/index.md)读到[小睡后的数字题](../manuscripts/sleep-insight/index.md)，分清想通、验证和第一次用上窍门的时刻。 |
+| 29～30 | 算一算[自己挠痒时](../manuscripts/self-tickle/index.md)泡沫迟到两百毫秒占一个来回的几分之几，再对齐[弯手指前的两份记录](../manuscripts/will-clock/index.md)，分清准备动作和拿定主意。 |
