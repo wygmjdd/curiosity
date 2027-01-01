@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "sha256": "8189be16869d517273da4dfb3e49e23a0b63e8e13c1abdaf17ce057f5bc3ba72",
-  "reviewer": "独立 AI 复核 · 训练与优化",
-  "evidence": "Smola《动手学深度学习》英文第二版第 3.1.2、3.1.3 节说明单标签损失 −ln p 的单位为纳特，并比较了交叉熵和分类错误率，见 https://d2l.ai/chapter_linear-classification/softmax-regression.html 。Goodfellow 等第 5.5、5.5.1 节式 5.57、5.58、5.63 支持给定输入后按独立性相乘再取对数求和，见 https://www.deeplearningbook.org/contents/ml.html 。TensorFlow 函数说明要求传入原始得分，内部计算 Softmax，见 https://www.tensorflow.org/api_docs/python/tf/nn/softmax_cross_entropy_with_logits 。独立以八个 r 和两个 1−r 的乘积取负对数再除以 10，r 为 0.60、0.80、0.99 时依次得 0.5919、0.5004、0.9291。导数 (r−0.8)/[r(1−r)] 在 0.8 两侧由负转正。两题反例中正确率从 100% 降到 50%，平均损失从 0.6733 降到 0.3617。复算前篇两项得分 1 和 2，损失约 1.3133，先舍入概率再算得 1.3134。逐看桌面和手机 Mermaid 成图的四条箭头，预测与标签在 0.49 处会合，对数为 −0.7133，变号得 0.7133。两版竖排清晰。五个原锚点和文内链接均有效，教学假设明确，预计阅读 13 分钟。"
+  "sha256": "dbea9c6a0161155a7d50ff358853d566d71475de9d1487aa2127c93be40a61c0",
+  "reviewer": "独立 AI 复核 · 开篇与算例",
+  "evidence": "Smola《动手学深度学习》英文第二版第 3.1.2、3.1.3 节说明单标签损失 −ln p 的单位为纳特，并比较了交叉熵和分类错误率，见 https://d2l.ai/chapter_linear-classification/softmax-regression.html 。Goodfellow 等第 5.5、5.5.1 节式 5.57、5.58、5.63 支持给定输入后按独立性相乘再取对数求和，见 https://www.deeplearningbook.org/contents/ml.html 。TensorFlow 函数说明要求传入原始得分，内部计算 Softmax，见 https://www.tensorflow.org/api_docs/python/tf/nn/softmax_cross_entropy_with_logits 。独立以八个 r 和两个 1−r 的乘积取负对数再除以 10，r 为 0.60、0.80、0.99 时依次得 0.5919、0.5004、0.9291。导数 (r−0.8)/[r(1−r)] 在 0.8 两侧由负转正。两题反例中正确率从 100% 降到 50%，平均损失从 0.6733 降到 0.3617。复算前篇两项得分 1 和 2，损失约 1.3133，先舍入概率再算得 1.3134。逐看桌面和手机 Mermaid 成图的四条箭头，预测与标签在 0.49 处会合，对数为 −0.7133，变号得 0.7133。两版竖排清晰。五个原锚点和文内链接均有效，教学假设明确，预计阅读 13 分钟。 本次修订复核，开篇明确机器只在 3 和 8 中选，因而可以从 80% 和 99% 分别推出 20% 和 1%。核对两版图的标签及计算方向。按分给正确类别的概率重算十题平均损失为 0.5004、0.9291，另两题调整后为 −ln(0.49×0.99)/2≈0.3617，标题的疑问与实例一致。"
 }

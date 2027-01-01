@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "sha256": "35e75c78f9bd2882cd875f1dac3a934b9f7c02a263e55b8f16dd62320228f05b",
-  "reviewer": "独立 AI 复核 · 网络结构与预测",
-  "evidence": "TensorFlow 初学者教程的建模段落区分类别原始得分与 Softmax 概率。https://www.tensorflow.org/tutorials/quickstart/beginner。按总览参数复算，输入 (0.8,0.4) 在激活前为 (1,−0.2)，激活后为 (1,0)，得分为 (1,2)。逐条核对桌面及手机版 Mermaid 七条箭头，两类分数汇入比较，最大值下标 1 在类别表中对应 8。用分数运算核验 (2/3,1/3) 时同得 4/3，上格加 0.01 后两项分别改变 −0.02、0.04，8 领先 0.06。对照 Smola 第二版第 3.1 节式 3.1.2、3.1.4 的指数归一化与概率比。https://d2l.ai/chapter_linear-classification/softmax-regression.html。按 SciPy 文档和源码验证先减最大值可避免指数溢出。https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.softmax.html。独立计算 (1,2)、(101,102) 和 (1001,1002) 均得约 26.89%、73.11%，(4,8) 的后一项为 98.20%。再加八个零分项，分母多 8，前两项变为 15.01%、40.81%。Guo 等第 2 节按预测置信度分组，比较组内平均置信度与实际正确率，稿中 80% 对 50% 的假设说明符合该方法。https://proceedings.mlr.press/v70/guo17a.html。核过四处站内引用、推荐目标、与损失篇衔接及旧版六个锚点，预计阅读与练习 11 分钟。"
+  "sha256": "77cfe4f8feaa749384009b57234dcbcacdc994c0294255123a16cca6dd641a55",
+  "reviewer": "独立 AI 复核 · 开篇与算例",
+  "evidence": "TensorFlow 初学者教程的建模段落区分类别原始得分与 Softmax 概率。https://www.tensorflow.org/tutorials/quickstart/beginner。按总览参数复算，输入 (0.8,0.4) 在激活前为 (1,−0.2)，激活后为 (1,0)，得分为 (1,2)。逐条核对桌面及手机版 Mermaid 七条箭头，两类分数汇入比较，最大值下标 1 在类别表中对应 8。用分数运算核验 (2/3,1/3) 时同得 4/3，上格加 0.01 后两项分别改变 −0.02、0.04，8 领先 0.06。对照 Smola 第二版第 3.1 节式 3.1.2、3.1.4 的指数归一化与概率比。https://d2l.ai/chapter_linear-classification/softmax-regression.html。按 SciPy 文档和源码验证先减最大值可避免指数溢出。https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.softmax.html。独立计算 (1,2)、(101,102) 和 (1001,1002) 均得约 26.89%、73.11%，(4,8) 的后一项为 98.20%。再加八个零分项，分母多 8，前两项变为 15.01%、40.81%。Guo 等第 2 节按预测置信度分组，比较组内平均置信度与实际正确率，稿中 80% 对 50% 的假设说明符合该方法。https://proceedings.mlr.press/v70/guo17a.html。核过四处站内引用、推荐目标、与损失篇衔接及旧版六个锚点，预计阅读与练习 11 分钟。 本次修订复核，遮住摘要重读，两个整数先对应类别 3、8，接着才问为什么屏幕显示 73.11%。从两版图的得分框复算，1、2 与 101、102 都给出 1/(1+exp(−1))≈73.11%，4、8 得 98.20%。增加八个零分项后前两项约 15.01%、40.81%，与说明一致。"
 }
