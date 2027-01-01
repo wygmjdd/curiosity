@@ -1,0 +1,6 @@
+{
+  "status": "approved",
+  "sha256": "6223e47a892a948dfb21e0b0af287dc2ccc5a9c4a89bf2f81a2a9bd2b09a006a",
+  "reviewer": "独立 AI 复核 · 用 MCP 接入工具",
+  "evidence": "对照 https://modelcontextprotocol.io/specification/2025-11-25/basic/transports 的 UTF-8、换行、标准输出和日志规则，https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle 的初始化、关闭与超时，https://modelcontextprotocol.io/specification/2025-11-25/server/tools 的工具发现、调用和文本结果。核查 https://docs.python.org/3/library/subprocess.html 的管道与等待、https://docs.python.org/3/library/sys.html#sys.stdin 的 buffer、https://docs.python.org/3/library/threading.html#timer-objects 的 Timer 和 https://docs.python.org/3/library/json.html、https://docs.python.org/3/library/functions.html#print 的解析及刷新。直接从正文抽取 desk.py 运行，stdout 为 v7 与正确标题，stderr 单列启动日志，去掉日志仍能取回目录。加记录后抽到的七条消息按 2025-11-25 官方 JSON Schema 逐条通过，编号依次为 1、1、空、2、2、3、3。误送日志到 stdout 复现 JSONDecodeError，编号加一复现答复编号不符，恢复后再跑成功。已检查新版桌面和手机流程图，标准输入标签完整，四入、三回和一路日志与图注相符。 本次复核不读摘要也能从开机问候挤掉 JSON 答复定位故障。按新提示核对 serve 中的 print、ask 中的 json.loads 以及紧随示例说明的四行表。抽出 desk.py 实跑，分开捕获两路输出，依次去掉问候、加入跟踪、把问候送入标准输出、错开编号、恢复程序。跟踪的四条去信和三条答复按 https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/main/schema/2025-11-25/schema.json 重验，另两次故障分别得到 JSONDecodeError 和答复编号不符。复看桌面与手机图，父进程再打印的结果确实不计入子进程的四行。"
+}

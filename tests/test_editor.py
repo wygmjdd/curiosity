@@ -140,6 +140,18 @@ class EditorTest(unittest.TestCase):
     def calls(self):
         return [json.loads(line) for line in (self.root / 'calls').read_text().splitlines()]
 
+    def test_agent_topic_continues_on_non_roaming_days(self):
+        def article(order, chapter):
+            text = ARTICLE.format(order=order, topic='agent', chapter=chapter, season=1,
+                                  other='network')
+            return library.parse(f'agent-{chapter}', {'index.md': text.encode()})
+
+        books = [article(61, 1)]
+        self.assertIn(dict(topic='agent', season=1, chapter=2), editor.assignment(books)['options'])
+        books.append(article(62, 2))
+        self.assertEqual(editor.assignment(books)['options'],
+                         [dict(topic='roam', season=1, chapter=1)])
+
     def test_stock_and_sessions(self):
         self.assertIn('15 篇', self.cli('--first'))
         self.assertIn('14 篇', self.cli('--dry-run'))

@@ -1,0 +1,6 @@
+{
+  "status": "approved",
+  "sha256": "979307e70b4d1c78b62909b815bcb75b4d2acc849a13e987a5774f7f909685a9",
+  "reviewer": "独立 AI 复核 · 开篇与证据",
+  "evidence": "对照 https://json-schema.org/understanding-json-schema/reference/object 的 Properties、Required Properties、Additional Properties，必填、额外字段和空白检查已区分。https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html 的默认拒绝、最小权限和每次检查，以及 https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html 的间接注入、输入分隔与输出校验，支持把标题视为内容并由程序授权。核对 https://www.anthropic.com/engineering/writing-tools-for-agents 的工具返回与参数报错建议。实际抽取运行 Python，四行与文中相符。第三项换成全空格被格式拦下，带空格的短名被授权拦下，换授权后仅丙通过。实际解析 JSON 并对照 training 两节，查看桌面、手机流程图，甲乙格式不合、丙超范围、丁通过与正文一致，内链有效。 本次修订复核，不看摘要，先从编辑要求和一次通过、一次退回的结果区分能填的项目与能做的事。开头“只读”在乙单逐字段核实为多填的一项。重跑代码、全空格、带空格、换授权四种输入，复查两版图和 v7 回信，核对契约与逐次授权的出处。"
+}

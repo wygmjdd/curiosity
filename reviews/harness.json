@@ -1,0 +1,6 @@
+{
+  "status": "approved",
+  "sha256": "c02fdf02b0e3acda01a413980a4c077a9a25e744ab060eb0a95696c4accce4e3",
+  "reviewer": "独立 AI 复核 · 开篇与证据",
+  "evidence": "核对 https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents 的 The structure of an evaluation，运行试次、记录和实际结果分别定义，Agent Harness 处理输入、调用工具并交回结果。https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents 的 Incremental progress 与 Testing 支持保留进度、检验用户可见结果。按 training 的 one、fifth 原标题重排，两张卡各试甲乙，首行卡得 one、fifth，匹配卡均得 fifth，四组合各五次共二十次。已请作者明确末段排序也改用“同一张灰纸”，复核两标题均不命中，保留原序。图的桌面与手机版四条线均已核对，乙选 fifth 有两条入线，标题及内链有效。 本次修订复核，开头先交代读者要找标题中的短语，同时明示当天换过模型和排序程序。即使略过摘要和总览，也能指出两次新旧对比的干扰因素。再以训练篇两节实测相交的四种选择和灰纸短语，逐一核过新版桌面图、手机图与引文。"
+}

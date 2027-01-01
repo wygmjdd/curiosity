@@ -22,12 +22,36 @@
 
 ## 第十篇，隐藏层与泛化
 
-《第三次尝试理解“神经网络”》回应两篇公开笔记提出的问题。用四张纸片解释隐藏层怎样改变输入的表示，再比较两个网络对半灰纸片的预测。结合白天拍摄蝙蝠的假设，说明训练样本上答对的模型为何可能依赖背景线索。区分复现一次计算、解释模型学到的特征和检验泛化能力。该篇在首批十五篇之后另写、另核。问题来源见 2024 年的[初次尝试](https://biyego.com/docs/2024/11/2024-11-10-yue-du-shu-mu-chu-ci-chang-shi-li-jie-shen-jing/)和 2026 年的[再次尝试](https://biyego.com/posts/2026/zai-ci-chang-shi-li-jie-shen-jing-c1fc73505d38/)。
+[《第三次尝试理解“神经网络”》](../manuscripts/generalization/index.md)回应两篇公开笔记提出的问题。用四张纸片解释隐藏层怎样改变输入的表示，再比较两个网络对半灰纸片的预测。结合白天拍摄蝙蝠的假设，说明训练样本上答对的模型为何可能依赖背景线索。区分复现一次计算、解释模型学到的特征和检验泛化能力。问题来源见 2024 年的[初次尝试](https://biyego.com/docs/2024/11/2024-11-10-yue-du-shu-mu-chu-ci-chang-shi-li-jie-shen-jing/)和 2026 年的[再次尝试](https://biyego.com/posts/2026/zai-ci-chang-shi-li-jie-shen-jing-c1fc73505d38/)。
 
-知识地图里还可以继续追问，写歪的字怎样认，换一张新照片怎样量识别效果，换成一句话输入层又收到什么。图像识别与自然语言处理的后续选题由这些问题生发。正式链接等有可读稿时再点亮。
+## 神经网络第二季，位置变了，答案该不该变？
+
+把手写的 8 向右挪一格，还应该读成 8。把借条上的两个人名对调，该还书的人却变了。读完这两组题，能指出哪些位置信息被保留、哪些被丢掉，再设计一道能把两种规则区分开的测试题。
+
+| 专题篇序 | 读到这里可以做的事 |
+| --- | --- |
+| 1～6 | 把[错位的笔画](../manuscripts/images/index.md)放进小方格，算卷积、填充、池化和感受野，在[不同通道](../manuscripts/channels/index.md)找回同一位置的响应。 |
+| 7～11 | 转动一张 [6 的图片](../manuscripts/augmentation/index.md)，判断标签能否沿用。按书写者留出测试集，数漏认和误认，选复核门槛，检查[九成把握](../manuscripts/calibration/index.md)是否可信。 |
+| 12～14 | 交换[借条](../manuscripts/language/index.md)上的人名，用共现次数给动词画出方向，最后手算[“还”字怎样读到邻字](../manuscripts/attention/index.md)。 |
 
 ## 穿插着读
 
 首批按候选次序排了十五篇。第一周的主线读到隐藏层。中间穿插[听完书为什么想不起书名](../manuscripts/recall/index.md)和[隔多久再读一遍](../manuscripts/spacing/index.md)，到周日去看[海底的鲸骨](../manuscripts/whale/index.md)。第二周从前向传播走到反向传播，中间试试[合上书来写读书笔记](../manuscripts/testing/index.md)，再将[举一反三](../manuscripts/transfer/index.md)带回那张鸟与蝙蝠的照片。周日抬头看看[傍晚的红天](../manuscripts/sky/index.md)。第十五篇亲手训练，留给下一回连着读主线的日子。
 
 这是从周一开始的试读排法。实际首日按发布时确定的日期算，周日留给漫游。选下一批时，先记下读完这一篇还说不清楚的那件事，再看它能不能接上下一篇。
+
+记忆第 5～19 篇从[报出旧地址](../manuscripts/forgetting/index.md)讲到记忆的组织和提取，沿着[词表里没有的词](../manuscripts/lure/index.md)追查记忆偏差，再试试怎样[记得去还书](../manuscripts/prospective/index.md)，最后给[梦里的往事](../manuscripts/dreams/index.md)找日期。
+
+周日漫游第 3～17 篇依次看[白天的月亮](../manuscripts/moonlight/index.md)、[海里的盐](../manuscripts/seasalt/index.md)、[山谷的回声](../manuscripts/echo/index.md)、[辣味](../manuscripts/chili/index.md)和[赶路的里程](../manuscripts/roads/index.md)。候选序号 51～60 连排的十篇留给后续十个周日。
+
+## Agent 开发第一季，谁来判断一条链接改对了？
+
+读者点不开“第五张纸片”。用这张虚构的报错单，搭一套能查目录、交候选修订、留下证据的程序。教学目录 v7 只取[训练篇](../manuscripts/training/index.md)的 one 和 fifth 两节，旧地址中的 gray 是练习设定。后续目录变更也只在示例里发生。
+
+| 专题篇序 | 读到这里可以做的事 |
+| --- | --- |
+| 1～2 | 从[总览](../manuscripts/agents/index.md)拆出需要模型判断的步骤，在[执行循环](../manuscripts/agent-loop/index.md)里复现重复查询。 |
+| 3～6 | 给 [Harness](../manuscripts/harness/index.md) 做交叉试验，检查[工具契约](../manuscripts/tool-contract/index.md)，分配[上下文预算](../manuscripts/context-budget/index.md)，从[检查点](../manuscripts/checkpoint/index.md)恢复。 |
+| 7～10 | 画出 [MCP 的两条连接](../manuscripts/mcp/index.md)，读懂[初始化](../manuscripts/mcp-init/index.md)与[工具调用](../manuscripts/mcp-tools/index.md)，在[两个本地进程](../manuscripts/mcp-stdio/index.md)之间收发七条报文。 |
+| 11～13 | 决定何时用[多个 Agent](../manuscripts/multi-agent/index.md)，区分[委派和移交](../manuscripts/handoff/index.md)，计算[并行](../manuscripts/parallel/index.md)耗时并合并结果。 |
+| 14～15 | 用[六道题](../manuscripts/agent-evals/index.md)找出总分相同的两个版本各错在哪里，最后[回放修订单](../manuscripts/agent-lab/index.md)，检验目录变化和误收。 |

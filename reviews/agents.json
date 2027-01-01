@@ -1,0 +1,6 @@
+{
+  "status": "approved",
+  "sha256": "fc3d0931711d9fb55527bb5cbaf6e600227644a43062c6449a6b1c9f34e9632e",
+  "reviewer": "独立 AI 复核 · Agent 开发与离线实验",
+  "evidence": "从读者要求找到能运行的代码读起，先给可点答复，再问只交网址怎样读到正文，新手无需预先知道灰色纸片或锚点。核对 training 的 run、result、one、fifth 四节标题、目标和次序。在临时目录将 run 首个代码块存成 xor.py，实跑 python3 xor.py，16 行输出与 result 表八对数值逐项一致。按 one 插入打印得首步 0.3072，核看 grey-scores.png，半灰得分 0.0 与 1.0，改 0.6 后为 0.0 与 0.8。演练桌面及手机新图，目录和正文各沿返回箭头一次，第三次选择直接答复。抽掉正文只能据目录给链接，不能认定运行命令。Anthropic https://www.anthropic.com/engineering/building-effective-agents 的 What are agents?、Agents 及客户端工具、长期运行进度文件说明支持分工和反馈。核读 MDN URI fragment 的 id 例和 MCP 2025-11-25 版 Architecture、Tools，v7 明示仅摘两节。地图和内链通过校验。"
+}

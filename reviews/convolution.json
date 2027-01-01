@@ -1,0 +1,6 @@
+{
+  "status": "approved",
+  "sha256": "127fcfb61e6a0dc127d9680ba86bf7fccd647cf0a29847f759927c3d93548eb9",
+  "reviewer": "独立 AI 复核 · 卷积与图像识别",
+  "evidence": "按 https://d2l.ai/chapter_convolutional-neural-networks/conv-layer.html 第 6.2.1、6.2.2 节和 https://d2l.ai/chapter_convolutional-neural-networks/why-conv.html 第 6.1.3 节核对互相关不翻核，本文负一在左。逐项计算得 0、1、0、0、−1、0、0，正负边缘间三格。灰纸两端相差 0.6，同加常数后截至上限时差变 0.4。ReLU 叠加正反核可还原绝对值，作差还原带符号值。用两样本重新更新，平均梯度初值 (0.5,−0.5)，权重两步至 (−0.75,0.75)，前两次损失为 0.5、0.125。桌面与手机成图两孔系数和输出列号正确，前文链接可解析。"
+}

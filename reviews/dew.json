@@ -1,0 +1,6 @@
+{
+  "status": "approved",
+  "sha256": "c9f8368e5dbd3ae6225ad08694e28b80943771ea86131c32b016e4b7e6c3663a",
+  "reviewer": "独立 AI 复核 · 凝结与水蒸气压",
+  "evidence": "已查威斯康星大学 Home Meteorology 的金属杯实验与冰点限制、USGS 冷杯和眼镜示例、美国化学会第 2.3 课、OpenStax 化学图 10.22 的动态平衡，以及 https://www.weather.gov/media/wrh/online_publications/TMs/TM-18.pdf#page=22 的分压与湿度定义。取 https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=4 的 273 至 303 K 常数，按 100×10^(5.40221−1838.675/(T−31.737)) 算千帕，T 为开尔文温度。五档依次为 0.87186、1.22700、1.70394、2.33673、3.16675。按文中舍入值乘 54% 和 30% 得 1.7118、0.951 千帕，露点约 15 ℃ 与两种杯温的方向一致。复看新版单位换算、两版 Mermaid 温度与湿度汇合及分支和站内引用，均正确。"
+}

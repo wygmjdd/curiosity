@@ -1,0 +1,6 @@
+{
+  "status": "approved",
+  "sha256": "f4c865db86b247121de0534857d57475a771617dc8ce5da5007c5b40d4bc52ec",
+  "reviewer": "独立 AI 复核 · 用 MCP 接入工具",
+  "evidence": "按 https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle 的初始化、版本、能力协商与超时要求逐句复核，支持客户端所报版本时须照报，另报版本而客户端不支持时建议断开。https://modelcontextprotocol.io/specification/2025-06-18/basic/lifecycle 核对六月版日期，https://modelcontextprotocol.io/specification/2025-11-25/basic 与 https://www.jsonrpc.org/specification 第 4、5 节确认编号类型、会话内同一请求方不复用及通知不回信。复查 https://modelcontextprotocol.io/specification/2025-11-25/client/sampling 和 https://modelcontextprotocol.io/specification/2025-11-25/server/tools 中 sampling 与 tools 归属。解析三份报文并逐条用官方 2025-11-25 JSON Schema 校验，编号为整数 1、整数 1、无编号，空客户端能力与服务器 tools 空对象可共存，字符串 1 不能替换数字 1。新版题名、图注与 Mermaid 桌面和竖排两处分支一致，断开、工具清单、停用工具三路均可读。 本次复核不看摘要，能从“连接中”与两发一收追到给通知多等一次答复的可能原因。重查两版 Lifecycle 和 JSON-RPC 2.0，按 https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/main/schema/2025-11-25/schema.json 验证三条报文外层及具体类型。核过编号 1 的两笔成对，通知发出后无需再等。桌面和手机图均可分别追到版本不合时断开、没有 tools 时停用、已声明时去问清单。内链落在目录连接段。"
+}

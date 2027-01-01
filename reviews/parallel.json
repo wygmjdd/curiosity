@@ -1,0 +1,6 @@
+{
+  "status": "approved",
+  "sha256": "3b5af0ecaa22b5655ccf7bde34935d7e1b3d6cc74c2aebfd6b7a3a1722108c67",
+  "reviewer": "独立 AI 复核 · 开篇与证据",
+  "evidence": "回查 https://www.anthropic.com/research/multi-agent-research-system 的 Production reliability and engineering challenges，原文列出同步执行受最慢分支限制、异步需协调结果和错误。依据 https://docs.python.org/3.14/library/concurrent.futures.html#future-objects 的 result 与 cancel 说明，在 Python 3.14.11 实测已开始的任务等待超时抛 TimeoutError，取消返回 False。核过桌面、手机图的三条依赖均从分派出发，收齐才汇总。按任务用时重排，串行 15 秒，三个位置 9 秒，两位置先甲乙也为 9 秒，先乙丙为 11 秒，中段计 12 点，截止第 7 秒等候。运行原稿合并代码，两种次序均输出冲突 fifth one，重复甲给出候选 fifth，空批返回缺结果。另试 gray 也会列作候选，与文中的限制吻合。 本次修订复核，开头先告知分派、查询和汇总的用时，再揭示更正迟到。正常排班明确恢复丙准时的假设，合并后再回到第七秒停等、第九秒交缺项表与稍后更正，前后可区分。重算各排班和丙加速至一秒仍需九秒，核看两版图，再跑合并及超时取消实验。"
+}

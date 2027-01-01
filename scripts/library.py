@@ -29,7 +29,7 @@ SLUG = r'[a-z][a-z0-9-]*'
 HEADING = re.compile(r'^## (.+?) \{#(' + SLUG + r')\}$', re.M)
 CROSS_LINK = re.compile(r'\[([^\]\n]+)\]\(book:(' + SLUG + r')(?:#(' + SLUG + r'))?\)')
 ASSET = re.compile(r'[a-z0-9-]+\.(jpg|jpeg|png|webp)')
-TOPICS = ('neural', 'memory', 'roam')
+TOPICS = ('neural', 'memory', 'agent', 'roam')
 SEASON_ENDS = {('neural', 1): 10}
 
 

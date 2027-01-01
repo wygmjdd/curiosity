@@ -33,8 +33,11 @@ async function search() {
     const list = await articles();
     if (query !== input.value.trim().toLowerCase()) return;
     results.replaceChildren();
-    const hits = list.filter(row => [row.title, row.topic, row.text].some(s => s.toLowerCase().includes(query)));
-    hits.sort((a, b) => Number(b.title.toLowerCase().includes(query)) - Number(a.title.toLowerCase().includes(query)));
+    const compact = query.replaceAll(' ', '');
+    const matchesLabel = s => s.toLowerCase().replaceAll(' ', '').includes(compact);
+    const hits = list.filter(row => [row.title, row.topic, row.part || ''].some(matchesLabel)
+      || row.text.toLowerCase().includes(query));
+    hits.sort((a, b) => Number(matchesLabel(b.title)) - Number(matchesLabel(a.title)));
     for (const item of hits) {
       const a = document.createElement('a');
       a.href = item.url;

@@ -38,7 +38,7 @@ def published(source):
 
 def assignment(books):
     order = max((b.meta['order'] for b in books), default=0) + 1
-    topics = ['neural', 'memory'] if order % 7 else ['roam']
+    topics = [t for t in library.TOPICS if t != 'roam'] if order % 7 else ['roam']
     if order == 1 or order == 16 and any(b.slug == 'training' for b in books):
         topics = ['neural']
     options = []

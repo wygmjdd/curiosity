@@ -1,0 +1,6 @@
+{
+  "status": "approved",
+  "sha256": "cada65f825e8d1eb75756d2731a49ceff8a03d618c65a6f078e061e51ad992db",
+  "reviewer": "独立 AI 复核 · 神经网络组交叉审读",
+  "evidence": "OpenStax https://openstax.org/books/psychology-2e/pages/8-3-problems-with-memory 图 8.17 所示旧妨碍新、新妨碍旧，分别对应稿中说出旧店与误报新店，两版流程图都保留“考虑”，未直接断言原因。回查 Wahlheim 原文 https://pmc.ncbi.nlm.nih.gov/articles/PMC4315171/ 实验一，年轻与年长组各 36 人，材料示例 debate–talk、debate–speech。表 3 年轻组 all-associated 行 32 人，回想变化、对照、未回想变化依次 .79、.37、.24，首末相差 55 个百分点，按报告分组并非随机干预。自编十户题 9−5=4，7−5=2，后者占 20 个百分点。图注、问题顺序与站内目标核对无误。 本轮遮住摘要通读。新摘要分开了今天送件和上月签收，和正文两次误答吻合。对照 OpenStax 图 8.17 及论文表 3 的三个条件，重算十户题相差 4 户或 2 户，79% 减 24% 是 55 个百分点。桌面、手机图的两条路径对应相反时间方向，能看出无法单凭误答断言原因。"
+}

@@ -1,0 +1,6 @@
+{
+  "status": "approved",
+  "sha256": "5018bfe65a4185590f1ce1e8dfe6b1757f15dbb3e45abdc5fc645658043de442",
+  "reviewer": "独立 AI 复核 · 开篇与证据",
+  "evidence": "查阅 https://www.anthropic.com/research/building-effective-agents 中 What are agents?、Parallelization、Orchestrator-workers 及 Agents，确认预设工作流、独立子任务与模型按反馈选步的区分。回查 https://www.anthropic.com/research/multi-agent-research-system 的 Benefits 和 Architecture overview，作者 Hadfield 等确举多家公司的董事名单调查，并说明独立窗口、集中归纳和依赖过多时的局限。核对训练篇、泛化篇确均有 fifth，目标正文不同。逐格看过桌面和手机 Mermaid，遮住“确定文章”后无法取指定目录，五格的先后与图注相符。复算单人 3×300+100=1000，三人各读 400，汇总读 3×60+100=280，全体 1480，增加 480。三人都读全套则为 3000，文中已限定字数口径。 本次修订复核，遮住摘要也能从相同的小节标识和两个完整链接看出三份一致的答复都缺了文章名。逐一比对 training 与 generalization 相同标识下不同的内容，并重查分工实例与依赖限制，复算阅读量，核看五步图两版。"
+}

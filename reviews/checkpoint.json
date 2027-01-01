@@ -1,0 +1,6 @@
+{
+  "status": "approved",
+  "sha256": "4801bc8380b0e202827d82a8dce1c4e7e9ee5d5a885e49e22bf920cd6b35c73c",
+  "reviewer": "独立 AI 复核 · Agent 执行与工具验证",
+  "evidence": "核对 https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/ 的超时副作用与有限重试，https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/ 的调用者、编号、同号异参和保留期限。https://docs.langchain.com/oss/python/langgraph/persistence 区分可恢复状态与内存记录。核对 https://www.sqlite.org/lang_upsert.html 与 https://www.sqlite.org/transactional.html 的 3.24.0、唯一冲突和原子性，另看 https://docs.python.org/3/library/sqlite3.html#how-to-use-the-connection-context-manager 和 https://docs.python.org/3/reference/compound_stmts.html#the-with-statement 的嵌套退出与提交顺序。实际运行原例、删首行登记、跳过异稿核对、换 R18 四组代码，前两组输出一致，第三组误报原值，第四组存两行。另试两线程同号同稿只落一行。等待合计 7.5 秒，六秒预算末次只剩半秒。桌面、手机流程图两路均得一条，与限定的原样重试相符。内链有效。"
+}

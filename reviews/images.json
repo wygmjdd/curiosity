@@ -1,0 +1,6 @@
+{
+  "status": "approved",
+  "sha256": "17610e1219d325126b69b71e53ff060759917da60e52ddad50f36f8daea13a14",
+  "reviewer": "独立 AI 复核 · 卷积与图像识别",
+  "evidence": "对照 https://d2l.ai/chapter_convolutional-neural-networks/why-conv.html 第 6.1.1、6.1.2 节，局部连接和权重共享可以解释得分随输入平移，裁边和最终分类另作判断。https://proceedings.mlr.press/v97/zhang19a.html 摘要说明小幅平移仍可能改变真实卷积网络输出。与 pixels 的五列图逐格比对，补白后 8 的两处新增笔画落在第二列，固定权重预测由 0.5 降至 −1.5。逐列重算右上与左下之和，三行依次为 0111010、0211010、0021101。3 的第二行第四列添墨得 0112010，误判成立。桌面和手机流程图的两处峰值在第 2、3 列，均汇至最高 2 分和类别 8。站内锚点与推荐目标有效。"
+}
