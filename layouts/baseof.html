@@ -6,6 +6,8 @@
   <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
   <meta name="description" content="{{ .Params.summary | default site.Params.subtitle }}">
   <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="alternate" type="application/rss+xml" href="/index.xml" title="{{ site.Title }}">
   {{ $reading := resources.Get "reading.scss" | css.Sass }}
   {{ $styles := slice $reading (resources.Get "map.css") | resources.Concat "library.css" | minify | fingerprint }}
