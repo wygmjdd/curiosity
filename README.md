@@ -20,7 +20,7 @@ go mod download
 .venv/bin/python -m http.server 1313 --bind 127.0.0.1 --directory .build/preview
 ```
 
-打开 [首页](http://127.0.0.1:1313/)。预览按候选顺序展示全部核准稿，日期从一个周一开始模拟。图片和脚本随页面提供。更新内容、模板或样式后重跑第一条命令，刷新即可。预览目录指向最后一次检查通过的静态文件。
+打开 [首页](http://127.0.0.1:1313/)。预览按篇序展示全部核准稿，日期统一用预览当天。图片和脚本随页面提供。更新内容、模板或样式后重跑第一条命令，刷新即可。预览目录指向最后一次检查通过的静态文件。
 
 这次验收由当前 Mac 登录会话中的临时服务 `com.biyego.curiosity.preview` 提供，运行时可直接打开链接。用 `launchctl remove com.biyego.curiosity.preview` 停止。下次登录后可按上面的命令启动。
 
@@ -51,7 +51,7 @@ $ai-curiosity-radar 整理最近 7 天的 AI 好奇记，和 ai-curiosity/ 中�
 
 命令通过 `workflow_dispatch` 提交这一期的标题、摘要和 Markdown，后续每期无需推送 Git。通过返回的运行链接查看进度，核对线上 `/weekly/YYYY-MM-DD/`、目录、搜索和 RSS 后确认发布。缺少权限或构建失败时保留本地稿件，修复后可用同一日期重试。同日同稿合并为一期，同日不同稿会报错。
 
-线上按日重建时，`--online-weekly` 从上次成功部署的 `/weekly.json` 读回已发布周刊，并核对线上搜索索引。仓库里已到期的周刊作为历史存档与人工订正来源。`releases.json` 只记录每日科普。周刊按截止日倒序排列，与每日科普共用搜索、RSS 和站点地图。
+线上重建时，`--online-weekly` 从上次成功部署的 `/weekly.json` 读回已发布周刊，并核对线上搜索索引。仓库里已到期的周刊作为历史存档与人工订正来源。`releases.json` 只记录专题文章。周刊按截止日倒序排列，与专题文章共用搜索、RSS 和站点地图。
 
 ## 稿件、备稿与订正
 
@@ -65,17 +65,17 @@ $ai-curiosity-radar 整理最近 7 天的 AI 好奇记，和 ai-curiosity/ 中�
 
 审核记录在 `reviews/<id>.json`。纯文本稿按 Markdown 原始字节计算 SHA-256，有附件时对排序的“文件名到文件散列”JSON 再求摘要。改正文、资料、随文图或图表后，复核通过前的版本自动退出备稿。订正已发布文章请沿用目录名、原小节锚点、专题与篇序，并在扉页写 `revision` 说明。旧版本从成功发布清单和完整 Git 历史中恢复。核准稿、附件、复核记录应一起提交。同日重跑锁定已发版本，下一个发布日可以展示订正。
 
-## 演练按日发布
+## 演练批量发布
 
 ```sh
 .venv/bin/python -m unittest discover -s tests
-.venv/bin/python scripts/library.py release --first --day 2026-12-14
-.venv/bin/python scripts/library.py release --previous .build/release/releases.json --day 2026-12-15
+.venv/bin/python scripts/library.py release --first
+.venv/bin/python scripts/library.py release --previous .build/release/releases.json
 .venv/bin/python scripts/check.py .build/release
 ```
 
-`--first` 从空清单启动，选第一个主线日。以后用 `--previous` 指定最近一次成功发布的清单。省略 `--day` 时按上海当天计算。周日只选漫游，其他日子按前置篇序选最早的可用稿。缺稿时沿用旧站，错过的稿件排到下一个合适的日子。清单错误、引用断裂、图渲染失败等会终止构建。搜索、RSS、站点地图和图片均取自同一批可见文章。
+`--first` 从空清单启动，以后用 `--previous` 指定最近一次成功发布的清单。每次构建发布所有前置篇目齐全的核准稿。同批可以连续发布多章，缺章只影响依赖它的后续篇目。旧文保留首发日期，新稿按上海当天记入清单，演练时可用 `--day` 指定日期。同日可以追加新稿，重复构建不会重复发布。
 
-每次推送到 `main` 都会自动触发 [Pages 部署](.github/workflows/pages.yml)，也可以手动运行或由周日的周刊任务触发。没有触发部署的日子，备稿顺延到下一个符合排期的部署日。
+每次推送到 `main` 都会自动触发 [Pages 部署](.github/workflows/pages.yml)，也可以手动运行或由周日的周刊任务触发。清单错误、引用断裂、图渲染失败等会终止构建。搜索、RSS、站点地图和图片均取自同一批可见文章。
 
-投入使用前要配置 GitHub Pages 和 `ai.biyego.com`。首次手工运行勾选 `first`，仅在清单返回 404 时从头开始。此后优先读取线上 `/releases.json`，只上传 `.build/release` 的内容。公开仓库的源码中可以提前阅读备稿。Mac 上新增的内容进入远端默认分支后才参与线上排期。
+投入使用前要配置 GitHub Pages 和 `ai.biyego.com`。首次手工运行勾选 `first`，仅在清单返回 404 时从头开始。此后优先读取线上 `/releases.json`，只上传 `.build/release` 的内容。暂缓公开的稿件请留在本地，公开仓库中的源码可直接阅读。

@@ -46,21 +46,21 @@ class LibraryTest(unittest.TestCase):
         self.assertEqual(flow['sources'], [])
         self.assertEqual(flow['cover'], dict(file='abcd.svg', alt='计算流程', section='predict'))
 
-    def test_schedule(self):
-        first = select(self.books, [], self.saturday)
-        self.assertEqual([x['id'] for x in first], ['network'])
-        self.assertEqual(select(self.books, first, self.saturday), first)
-        sunday = select(self.books, first, self.sunday)
-        self.assertEqual([x['id'] for x in sunday], ['network', 'whale'])
-        last = select(self.books, sunday, self.monday)
-        self.assertEqual([x['id'] for x in last], ['network', 'whale', 'pixels'])
-        self.assertEqual(select(self.books, last, self.monday), last)
-        self.assertEqual(select(self.books, [], self.sunday), [])
-        self.assertEqual(select(self.books[:2], first, self.sunday), first)
-        # A missed Sunday cannot occupy Monday's slot.
-        self.assertEqual(select(self.books, first, self.monday)[-1]['id'], 'pixels')
-        self.assertEqual(select([sample('network', 1, 1), sample('third', 3, 3)],
-                                first, self.monday), first)
+    def test_publish_all_topics_in_order_on_any_day(self):
+        for day in (self.sunday, self.monday):
+            rows = select(self.books[::-1], [], day)
+            self.assertEqual(rows, [record(b, day) for b in self.books])
+            self.assertEqual(validate_manifest(rows, day), rows)
+            self.assertEqual(select(self.books, rows, day), rows)
+
+    def test_same_day_batch_keeps_existing_dates_and_survives_rebuild(self):
+        previous = [record(self.books[0], self.saturday), record(self.books[1], self.sunday)]
+        expected = previous + [record(b, self.sunday) for b in self.books[2:]]
+        rows = [r for _, r in visible(self.books, previous, self.sunday, False)]
+        self.assertEqual(rows, expected)
+        self.assertEqual(select(self.books, validate_manifest(rows, self.monday), self.monday), rows)
+        with self.assertRaises(ValueError):
+            validate_manifest(rows[::-1], self.monday)
 
     def test_season_opener_waits_for_finale(self):
         training = sample('training', 15, 9)
@@ -68,13 +68,12 @@ class LibraryTest(unittest.TestCase):
         books = [training, sample('images', 17, 1, season=2)]
         self.assertEqual(select(books, previous, self.monday), previous)
         books.extend([sample('memory', 18, 1, 'memory'), self.books[2]])
-        self.assertEqual(select(books, previous, self.monday)[-1]['id'], 'memory')
-        self.assertEqual(select(books, previous, self.sunday)[-1]['id'], 'whale')
+        self.assertEqual([r['id'] for r in select(books, previous, self.monday)],
+                         ['training', 'whale', 'memory'])
         books.append(sample('finale', 16, 10))
         closed = select(books, previous, self.monday)
-        self.assertEqual(closed[-1]['id'], 'finale')
-        tuesday = self.monday + dt.timedelta(days=1)
-        self.assertEqual(select(books, closed, tuesday)[-1]['id'], 'images')
+        self.assertEqual([r['id'] for r in closed],
+                         ['training', 'whale', 'finale', 'images', 'memory'])
 
     def test_season_with_no_planned_length(self):
         memory = sample('memory', 3, 1, 'memory')
@@ -100,11 +99,12 @@ class LibraryTest(unittest.TestCase):
         self.assertEqual(select([], first, self.monday), first)
 
     def test_keep_published_revision(self):
-        first = select(self.books, [], self.saturday)
+        first = [record(self.books[0], self.saturday)]
         old = self.books[0]
         with patch('scripts.library.previous_book', return_value=old):
             view = visible(self.books[1:], first, self.saturday, False)
-            self.assertEqual(view, [(old, first[0])])
+            self.assertEqual(view[0], (old, first[0]))
+            self.assertEqual([b for b, _ in view], self.books)
             revised = sample('network', 1, 1)
             revised.files['index.md'] = b'new version'
             with self.assertRaises(ValueError):
@@ -115,14 +115,12 @@ class LibraryTest(unittest.TestCase):
             self.assertEqual(updated[0][1]['date'], first[0]['date'])
             self.assertEqual(updated[0][1]['version'], revised.version)
 
-    def test_missed_saturday(self):
-        friday = self.saturday - dt.timedelta(days=1)
-        published = select(self.books, [], friday)
-        # The Saturday build failed, so Sunday's starting point is still Friday.
-        sunday = select(self.books, published, self.sunday)
-        self.assertEqual([row['id'] for row in sunday], ['network', 'whale'])
-        monday = select(self.books, sunday, self.monday)
-        self.assertEqual(monday[-1], select(self.books, published, self.monday)[-1])
+    def test_gap_holds_only_the_dependent_chapters(self):
+        books = [self.books[0], sample('third', 3, 3), *self.books[2:]]
+        rows = select(books, [], self.monday)
+        self.assertEqual([r['id'] for r in rows], ['network', 'whale', 'sky'])
+        rows = select([*books, self.books[1]], rows, self.monday)
+        self.assertEqual([r['id'] for r in rows[-2:]], ['pixels', 'third'])
 
     def test_weekly_only_selects_listed_issues_by_day(self):
         with tempfile.TemporaryDirectory() as tmp:

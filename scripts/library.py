@@ -1,4 +1,4 @@
-"""Build the approved reading copy or advance the public journal by one day."""
+"""Preview approved manuscripts or publish all ready chapters together."""
 
 import argparse
 import datetime as dt
@@ -166,7 +166,7 @@ def validate_manifest(rows, day):
             raise ValueError('发布清单字段不完整')
         slug = entry['id']
         when = dt.date.fromisoformat(entry['date'])
-        if (not re.fullmatch(SLUG, slug) or slug in seen or not last < when <= day
+        if (not re.fullmatch(SLUG, slug) or slug in seen or not last <= when <= day
                 or when.isoformat() != entry['date']
                 or not re.fullmatch('[0-9a-f]{64}', entry['version'])):
             raise ValueError(f'无效的发布记录 {slug}')
@@ -180,19 +180,13 @@ def record(book, day):
 
 
 def select(books, previous, day):
-    if previous and previous[-1]['date'] == day.isoformat():
-        return previous
+    rows = list(previous)
     used = {row['id'] for row in previous}
-    sunday = day.weekday() == 6
-    if not used and sunday:
-        return []
     published = {(b.meta['topic'], b.meta['season'], b.meta['chapter'])
                  for b in books if b.slug in used}
     for b in sorted(books, key=lambda b: b.meta['order']):
         topic, season, chapter = (b.meta[k] for k in ('topic', 'season', 'chapter'))
-        if b.slug in used or (topic == 'roam') != sunday:
-            continue
-        if not used and b.slug != 'network':
+        if b.slug in used:
             continue
         if chapter > 1 and (topic, season, chapter - 1) not in published:
             continue
@@ -200,17 +194,15 @@ def select(books, previous, day):
             finale = SEASON_ENDS.get((topic, season - 1))
             if finale is not None and (topic, season - 1, finale) not in published:
                 continue
-        return [*previous, record(b, day)]
-    return previous
+        rows.append(record(b, day))
+        published.add((topic, season, chapter))
+    return rows
 
 
 def visible(books, previous, day, preview):
     by_id = {b.slug: b for b in books}
     if preview:
-        # Preview dates are illustrative. Put the first two Sundays on the two roaming pieces.
-        start = day - dt.timedelta(days=max(0, len(books) - 1))
-        start -= dt.timedelta(days=start.weekday())
-        return [(b, record(b, start + dt.timedelta(days=i))) for i, b in enumerate(books)]
+        return [(b, record(b, day)) for b in books]
     same_day = bool(previous and previous[-1]['date'] == day.isoformat())
     rows = []
     for row in previous:
@@ -328,7 +320,8 @@ def stage(content, entries, issues):
                  if key in active]
         minutes = math.ceil(len(re.findall(r'[\u3400-\u9fff]', b.body)) / 180)
         fields = {k: b.meta[k] for k in ('title', 'summary', 'topic', 'chapter', 'season', 'part')}
-        fields.update(date=row['date'], key=b.slug, minutes=max(10, minutes), links=links,
+        fields.update(date=row['date'], weight=b.meta['order'], key=b.slug,
+                      minutes=max(10, minutes), links=links,
                       revision=b.meta.get('revision', ''), hasmap='{{< map >}}' in b.body,
                       landmarks=[{'id': k, 'title': v} for k, v in b.anchors.items()])
         fields.update(home_details(body))

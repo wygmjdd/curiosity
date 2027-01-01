@@ -38,11 +38,11 @@
 
 首批按候选次序排了十五篇。第一周的主线读到隐藏层。中间穿插[听完书为什么想不起书名](../manuscripts/recall/index.md)和[隔多久再读一遍](../manuscripts/spacing/index.md)，到周日去看[海底的鲸骨](../manuscripts/whale/index.md)。第二周从前向传播走到反向传播，中间试试[合上书来写读书笔记](../manuscripts/testing/index.md)，再将[举一反三](../manuscripts/transfer/index.md)带回那张鸟与蝙蝠的照片。周日抬头看看[傍晚的红天](../manuscripts/sky/index.md)。第十五篇亲手训练，留给下一回连着读主线的日子。
 
-这是从周一开始的试读排法。实际首日按发布时确定的日期算，周日留给漫游。选下一批时，先记下读完这一篇还说不清楚的那件事，再看它能不能接上下一篇。
+这是从周一开始、每天读一篇的试读建议。核准稿可以同批上线。选下一批时，先记下读完这一篇还说不清楚的那件事，再看它能不能接上下一篇。
 
 记忆第 5～19 篇从[报出旧地址](../manuscripts/forgetting/index.md)讲到记忆的组织和提取，沿着[词表里没有的词](../manuscripts/lure/index.md)追查记忆偏差，再试试怎样[记得去还书](../manuscripts/prospective/index.md)，最后给[梦里的往事](../manuscripts/dreams/index.md)找日期。
 
-周日漫游第 3～17 篇依次看[白天的月亮](../manuscripts/moonlight/index.md)、[海里的盐](../manuscripts/seasalt/index.md)、[山谷的回声](../manuscripts/echo/index.md)、[辣味](../manuscripts/chili/index.md)和[赶路的里程](../manuscripts/roads/index.md)。候选序号 51～60 连排的十篇留给后续十个周日。
+好奇心漫游第 3～17 篇可以从[白天的月亮](../manuscripts/moonlight/index.md)、[海里的盐](../manuscripts/seasalt/index.md)、[山谷的回声](../manuscripts/echo/index.md)、[辣味](../manuscripts/chili/index.md)和[赶路的里程](../manuscripts/roads/index.md)里任选一篇读起。
 
 ## Agent 开发第一季，谁来判断一条链接改对了？
 
