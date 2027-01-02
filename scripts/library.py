@@ -205,14 +205,13 @@ def visible(books, previous, day, preview):
     by_id = {b.slug: b for b in books}
     if preview:
         return [(b, record(b, day)) for b in books]
-    same_day = bool(previous and previous[-1]['date'] == day.isoformat())
     rows = []
     for row in previous:
         slug = row['id']
         book = by_id.get(slug)
         if not book or book.version != row['version']:
             old = previous_book(slug, row['version'])
-            if book and not same_day:
+            if book:
                 if not book.meta.get('revision') or old.anchors.keys() - book.anchors.keys():
                     raise ValueError(f'{slug} 订正须保留锚点和说明')
                 if any(old.meta[k] != book.meta[k] for k in ('topic', 'season', 'chapter')):

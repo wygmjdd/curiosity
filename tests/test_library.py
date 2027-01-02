@@ -98,7 +98,7 @@ class LibraryTest(unittest.TestCase):
             validate_manifest(first, dt.date(2026, 12, 1))
         self.assertEqual(select([], first, self.monday), first)
 
-    def test_keep_published_revision(self):
+    def test_publish_approved_revision_even_on_first_day(self):
         first = [record(self.books[0], self.saturday)]
         old = self.books[0]
         with patch('scripts.library.previous_book', return_value=old):
@@ -107,13 +107,14 @@ class LibraryTest(unittest.TestCase):
             self.assertEqual([b for b, _ in view], self.books)
             revised = sample('network', 1, 1)
             revised.files['index.md'] = b'new version'
-            with self.assertRaises(ValueError):
-                visible([revised], first, self.monday, False)
+            for day in (self.saturday, self.monday):
+                with self.assertRaisesRegex(ValueError, '说明'):
+                    visible([revised], first, day, False)
             revised.meta['revision'] = '纠正算式'
-            self.assertEqual(visible([revised], first, self.saturday, False), [(old, first[0])])
-            updated = visible([revised], first, self.monday, False)
-            self.assertEqual(updated[0][1]['date'], first[0]['date'])
-            self.assertEqual(updated[0][1]['version'], revised.version)
+            expected = record(revised, self.saturday)
+            for day in (self.saturday, self.monday):
+                self.assertEqual(visible([revised], first, day, False), [(revised, expected)])
+            self.assertEqual(visible([revised], [expected], self.saturday, False), [(revised, expected)])
 
     def test_gap_holds_only_the_dependent_chapters(self):
         books = [self.books[0], sample('third', 3, 3), *self.books[2:]]
