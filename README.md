@@ -2,7 +2,7 @@
 
 从一个问题开始，系统地理解一个领域。
 
-[实施与验收计划](docs/superpowers/plans/2026-12-27-curiosity-v1.md) · [首版设计](docs/superpowers/specs/2026-12-27-curiosity-library-design.md) · [第一季大纲](editorial/season.md) · [写作与复核](editorial/prompt.md) · [案例出处](editorial/sources.md)
+[实施与验收计划](docs/superpowers/plans/2026-12-27-curiosity-v1.md) · [首版设计](docs/superpowers/specs/2026-12-27-curiosity-library-design.md) · [第一季大纲](editorial/season.md) · [写作与复核](editorial/prompt.md) · [平叙写作规范](.agents/skills/curiosity-plain-zh/SKILL.md) · [案例出处](editorial/sources.md)
 
 ## 在本机试读
 

@@ -1,5 +1,6 @@
 import datetime as dt
 import fcntl
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -50,7 +51,7 @@ else:
     assert sys.argv[1:-1] == ['-p', '--mode', 'ask', '--output-format', 'text']
     prompt = sys.argv[-1]
 files = {str(p): hashlib.sha256(p.read_bytes()).hexdigest()
-         for d in ('editorial', 'data', 'manuscripts') for p in Path(d).rglob('*') if p.is_file()}
+         for d in ('editorial', 'data', 'manuscripts', '.agents') for p in Path(d).rglob('*') if p.is_file()}
 assert 'editorial/voice.md' not in files and 'voice.md' not in prompt
 assert 'editorial/sources.md' in files and '专业科普' in prompt
 assert 'data/ideas.json' in files and 'editorial/prompt.md' in files
@@ -89,7 +90,7 @@ class EditorTest(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
-        for name in ('scripts', 'editorial', 'data'):
+        for name in ('scripts', 'editorial', 'data', '.agents/skills/curiosity-plain-zh'):
             shutil.copytree(editor.ROOT / name, self.root / name)
         for name in ('go.mod', 'go.sum'):
             shutil.copyfile(editor.ROOT / name, self.root / name)
@@ -186,6 +187,16 @@ class EditorTest(unittest.TestCase):
         self.assertEqual(len(self.calls()), 33)
         for book in library.inventory(self.root):
             self.assertEqual(book.meta['topic'] == 'roam', book.meta['order'] % 7 == 0)
+
+    def test_plain_writing_skill_reaches_writer_and_reviewer(self):
+        skill = '.agents/skills/curiosity-plain-zh/SKILL.md'
+        expected = hashlib.sha256((self.root / skill).read_bytes()).hexdigest()
+        with patch.dict(os.environ, CODEX_HOME=str(self.root / 'empty-codex-home')):
+            self.cli()
+        writer, reviewer = self.calls()
+        for _, prompt, files in (writer, reviewer):
+            self.assertIn(skill, prompt)
+            self.assertEqual(files[skill], expected)
 
     def test_resume_reject_and_recheck(self):
         for mode in ('crash', 'stale', 'empty'):

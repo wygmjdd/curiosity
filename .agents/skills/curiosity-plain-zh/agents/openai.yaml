@@ -1,0 +1,4 @@
+interface:
+  display_name: "好奇心图书馆平叙写作"
+  short_description: "直接交代事实、结论和依据，去掉假想反驳、反问和卖关子式过渡"
+  default_prompt: "请用 $curiosity-plain-zh 通读并修订这篇好奇心图书馆文章，让叙述直截了当，保留真实问题和证据边界。"

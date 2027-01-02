@@ -22,7 +22,7 @@ LOCAL = ROOT / '.local/editor'
 PENDING = LOCAL / 'draft.txt'
 REFILL = LOCAL / 'refill'
 MATERIAL = ('editorial/prompt.md', 'editorial/season.md', 'editorial/sources.md',
-            'data/ideas.json', 'data/topics.json')
+            'data/ideas.json', 'data/topics.json', '.agents/skills/curiosity-plain-zh/SKILL.md')
 
 
 def published(source):
@@ -56,7 +56,7 @@ def run_session(engine, task, books, article=None):
         workspace = Path(tmp)
         for name in MATERIAL:
             target = workspace / name
-            target.parent.mkdir(exist_ok=True)
+            target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, target)
         for book in books:
             folder = workspace / 'manuscripts' / book.slug
