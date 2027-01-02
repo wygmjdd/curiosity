@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "sha256": "c4c4f434e22d5d82b439762adc6c41445b521f48b4415169c625e860c4abe3fc",
-  "reviewer": "独立 AI 复核 · 神经网络组交叉审读",
-  "evidence": "查 https://oceanservice.noaa.gov/facts/sonar.html 对主动、被动探测的说明及 https://oceanservice.noaa.gov/facts/sound.html 的海水声速和折射条件，核读 https://oceanexplorer.noaa.gov/technology/sonar-multibeam/ 的扇形覆盖、后向散射说明与 2017 年美属萨摩亚海山气泡图。https://nauticalcharts.noaa.gov/publications/docs/standards-and-requirements/specs/HSSD_2022.pdf#page=73 第 5.2.3.2、5.2.3.3 节确认换能器吃水与随温度、盐度、深度变化的声速需修正。按声速 1500 米每秒复算，1.6 秒和 2 秒对应单程 1200、1500 米，勾股计算 1500²−900²=1200²，交换直角边仍同斜距。加四米吃水得 1204 米，声速换成 1480 时原竖直算例为 1184 米，相差 16 米。已逐一对照 Mermaid 横竖版的时间、斜距、水平和竖向两分量，未把斜距差当成深度差。 本轮遮住摘要通读。首段交代船底仪器与正、斜两束，明确多出的 0.4 秒先得往返差 600 米，单程才多 300 米。核查 NOAA 的声束、羽流及吃水与声速修正，按 3∶4∶5 复算，桌面手机图均将 1500 拆为横向 900、竖向 1200。改用 1480 米每秒，竖向为 1184 米。"
+  "sha256": "9cd0f32fc5866be059b2b474500d8ca94107e742e85cca40ba1c7158b315b5f4",
+  "reviewer": "独立 AI 复核 · 平叙修订",
+  "evidence": "本次文字复核：开头将三百米明确为单程路程差。按每格三百米核对三、四、五格对应横向九百米、竖向一千二百米和斜距一千五百米。仍保留直线声路假设和吃水、声速修正。 图表、代码块和参考资料沿用原版。原核准记录（独立 AI 复核 · 神经网络组交叉审读，c4c4f434）：查 https://oceanservice.noaa.gov/facts/sonar.html 对主动、被动探测的说明及 https://oceanservice.noaa.gov/facts/sound.html 的海水声速和折射条件，核读 https://oceanexplorer.noaa.gov/technology/sonar-multibeam/ 的扇形覆盖、后向散射说明与 2017 年美属萨摩亚海山气泡图。https://nauticalcharts.noaa.gov/publications/docs/standards-and-requirements/specs/HSSD_2022.pdf#page=73 第 5.2.3.2、5.2.3.3 节确认换能器吃水与随温度、盐度、深度变化的声速需修正。按声速 1500 米每秒复算，1.6 秒和 2 秒对应单程 1200、1500 米，勾股计算 1500²−900²=1200²，交换直角边仍同斜距。加四米吃水得 1204 米，声速换成 1480 时原竖直算例为 1184 米，相差 16 米。已逐一对照 Mermaid 横竖版的时间、斜距、水平和竖向两分量，未把斜距差当成深度差。 本轮遮住摘要通读。首段交代船底仪器与正、斜两束，明确多出的 0.4 秒先得往返差 600 米，单程才多 300 米。核查 NOAA 的声束、羽流及吃水与声速修正，按 3∶4∶5 复算，桌面手机图均将 1500 拆为横向 900、竖向 1200。改用 1480 米每秒，竖向为 1184 米。"
 }

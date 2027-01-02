@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "sha256": "ac5eafd7dcc760a9c65688ae5eb7d9cdfd6f067de6b71fbbfb3b232cf53be2a9",
-  "reviewer": "独立 AI 复核 · 记忆与迁移",
-  "evidence": "嘟嘟 2026 年 11 月 8 日的听书记录列出步行 20 分钟、17 个月听完九本书、翻书架找回《乌合之众》和《金钱心理学》，按章复述《亲密关系》是为日后查阅。正文用第三人称转述，未把总时段当作每本书的保持时间。https://biyego.com/docs/2026/11/2026-11-08-yue-du-shu-mu-17-ge-yue-9-ben-shu-yi/。OpenStax 第 8.1 节图 8.2 及 Retrieval 核实编码、储存、提取与再认。https://openstax.org/books/psychology-2e/pages/8-1-how-memory-functions。Tulving 与 Pearlstone 第 383–385 页的程序、首次回忆测验及图 1 显示，三种词表长度乘三种每类词数共九种搭配，有类别名提示的组在九种搭配中平均都多写出一些词。48 词、每类 1 词时差 19.8 词，12 词、每类 4 词时差异未达显著。https://www.alicekim.ca/7.ET_Pearlstone.pdf。Habib 与 Nyberg 摘要核实先线索回忆、后配对再认及三类作答结果。https://pubmed.ncbi.nlm.nih.gov/18033765/。自编题中雨伞配板凳，等概率猜中为 1÷3≈33%。逐箭头查看桌面和手机版 Mermaid，右上“没有”通向线索判断，硬币提示归入线索回忆，选出书名通向再认。知识地图、站内引用、推荐和原有五个锚点均已核对，预计 13 分钟。"
+  "sha256": "d787b15b0715cd837a6fe3186304cd612055e70034de30f0183cbb371103b61e",
+  "reviewer": "独立 AI 复核 · 平叙修订",
+  "evidence": "本次文字复核：将书架给出的候选书名和辨认听过的书分开说明，保留自由回忆、线索回忆、再认的区分。两种答题纸的对照、九种条件及雨伞配板凳的实作题均与原记录相符。 图表、代码块和参考资料沿用原版。原核准记录（独立 AI 复核 · 记忆与迁移，ac5eafd7）：嘟嘟 2026 年 11 月 8 日的听书记录列出步行 20 分钟、17 个月听完九本书、翻书架找回《乌合之众》和《金钱心理学》，按章复述《亲密关系》是为日后查阅。正文用第三人称转述，未把总时段当作每本书的保持时间。https://biyego.com/docs/2026/11/2026-11-08-yue-du-shu-mu-17-ge-yue-9-ben-shu-yi/。OpenStax 第 8.1 节图 8.2 及 Retrieval 核实编码、储存、提取与再认。https://openstax.org/books/psychology-2e/pages/8-1-how-memory-functions。Tulving 与 Pearlstone 第 383–385 页的程序、首次回忆测验及图 1 显示，三种词表长度乘三种每类词数共九种搭配，有类别名提示的组在九种搭配中平均都多写出一些词。48 词、每类 1 词时差 19.8 词，12 词、每类 4 词时差异未达显著。https://www.alicekim.ca/7.ET_Pearlstone.pdf。Habib 与 Nyberg 摘要核实先线索回忆、后配对再认及三类作答结果。https://pubmed.ncbi.nlm.nih.gov/18033765/。自编题中雨伞配板凳，等概率猜中为 1÷3≈33%。逐箭头查看桌面和手机版 Mermaid，右上“没有”通向线索判断，硬币提示归入线索回忆，选出书名通向再认。知识地图、站内引用、推荐和原有五个锚点均已核对，预计 13 分钟。"
 }

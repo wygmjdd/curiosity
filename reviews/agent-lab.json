@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "sha256": "363aca5073ce4146ef8cea1197465d410a9598efc9ef21eb0b81123c35bcc3fb",
-  "reviewer": "独立 AI 复核 · Agent 开发与离线实验",
-  "evidence": "复看修订后的对照说明，核对 https://docs.python.org/3/library/unittest.mock.html#unittest.mock.Mock.side_effect 的按序返回、call_args_list 实参记录，Anthropic 的 The structure of an evaluation 和 Code-based graders 支持区分运行、评分及结果。Python 3.12.13 和 3.14.11 实跑六条，第一、四条分别交出 v7 fifth 与 v8 paper，另四条均退回。第三条换 paper 仍退，删去二次查询后只改变第三条。追加附录得目录有变，否定标题误收 wrong。第二次拼作 traning 不影响八行输出，实参列表暴露拼写，第六条为空。桌面、手机图均在重查后按目录有无变化分流，未把相同当作直接放行。 本次复核遮住摘要后能先读懂两分钟里旧地址被复用的问题。抽出程序实查新版表格，v7 与 v8 均没有 gray，fifth 从纸片题转给参数题，纸片题在 v8 指向 paper。两种 Python 重跑六例、附加题、拼错参数和删检查。双端图的相同、不同两支均与新图注吻合。"
+  "sha256": "443d5ba925cec22a8a150e715a9d0ee1897836c173f09b3d8e9e94ff8d589f17",
+  "reviewer": "独立 AI 复核 · 平叙修订",
+  "evidence": "本次文字复核：改稿依次交代查到、换版和打开链接的时间。核对 v7 的 fifth、v8 的 paper、附录引起的退回和否定标题的误收。仍说明替身按序返回、拼错参数需另查记录，未推论真实模型表现。 图表、代码块和参考资料沿用原版。原核准记录（独立 AI 复核 · Agent 开发与离线实验，363aca50）：复看修订后的对照说明，核对 https://docs.python.org/3/library/unittest.mock.html#unittest.mock.Mock.side_effect 的按序返回、call_args_list 实参记录，Anthropic 的 The structure of an evaluation 和 Code-based graders 支持区分运行、评分及结果。Python 3.12.13 和 3.14.11 实跑六条，第一、四条分别交出 v7 fifth 与 v8 paper，另四条均退回。第三条换 paper 仍退，删去二次查询后只改变第三条。追加附录得目录有变，否定标题误收 wrong。第二次拼作 traning 不影响八行输出，实参列表暴露拼写，第六条为空。桌面、手机图均在重查后按目录有无变化分流，未把相同当作直接放行。 本次复核遮住摘要后能先读懂两分钟里旧地址被复用的问题。抽出程序实查新版表格，v7 与 v8 均没有 gray，fifth 从纸片题转给参数题，纸片题在 v8 指向 paper。两种 Python 重跑六例、附加题、拼错参数和删检查。双端图的相同、不同两支均与新图注吻合。"
 }

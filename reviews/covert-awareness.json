@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "evidence": "标题【科学】与开头两种无手部动作的想象任务直接对应。约 1870 汉字，neural-signal 与 dream-dialogue 分别补充信号和报告方式。核 https://pubmed.ncbi.nlm.nih.gov/16959998/ 的病例及 https://www.uwo.ca/bmi/owenlab/pdf/2007%20-%20Owen%20-%20Science%20-%20comment.pdf 图 1，网球与居家路线的脑区、持续约 30 秒至休息提示和一位对照志愿者的普通陈述句与原文一致，修订后的论文地址已核实直达 PDF。Mermaid 桌面及手机图两支任务均接到位置与持续时间，箭头顺序清楚。https://pmc.ncbi.nlm.nih.gov/articles/PMC7617195/ 的 Methods、图 1 及结果核对六中心、分组包含言语等能力且允许第一组存在追视。重算 241+112=353，241−60=181，60/241≈24.9%，112−43=69，69/112≈61.6%。修订后没有把更多能力误作人人能按口令做动作。核 https://pmc.ncbi.nlm.nih.gov/articles/PMC6139814/ 的 Recommendations，保留清醒状态和连续规范评估的限定，未凭单项检查诊断个人。",
-  "sha256": "c8d842740c68983b1af5571c10f85f6674d56341097319ac2ef37ffa9e04591d",
-  "reviewer": "独立 AI 复核 · Codex（知觉与身体组）"
+  "evidence": "本次文字复核：分清关键词联想和持续执行任务的证据，保留三十秒、单个志愿者对照和个案限制。对照六中心分组，60/241 约四分之一，69/112 超过六成，追视和其他床边能力仍分开，未据此判断个人病情。 图表、代码块和参考资料沿用原版。原核准记录（独立 AI 复核 · Codex（知觉与身体组），c8d84274）：标题【科学】与开头两种无手部动作的想象任务直接对应。约 1870 汉字，neural-signal 与 dream-dialogue 分别补充信号和报告方式。核 https://pubmed.ncbi.nlm.nih.gov/16959998/ 的病例及 https://www.uwo.ca/bmi/owenlab/pdf/2007%20-%20Owen%20-%20Science%20-%20comment.pdf 图 1，网球与居家路线的脑区、持续约 30 秒至休息提示和一位对照志愿者的普通陈述句与原文一致，修订后的论文地址已核实直达 PDF。Mermaid 桌面及手机图两支任务均接到位置与持续时间，箭头顺序清楚。https://pmc.ncbi.nlm.nih.gov/articles/PMC7617195/ 的 Methods、图 1 及结果核对六中心、分组包含言语等能力且允许第一组存在追视。重算 241+112=353，241−60=181，60/241≈24.9%，112−43=69，69/112≈61.6%。修订后没有把更多能力误作人人能按口令做动作。核 https://pmc.ncbi.nlm.nih.gov/articles/PMC6139814/ 的 Recommendations，保留清醒状态和连续规范评估的限定，未凭单项检查诊断个人。",
+  "sha256": "93f1a9b53806e4bdadb8093a7388b16792ee81cb7fc2626777eae278e9feae64",
+  "reviewer": "独立 AI 复核 · 平叙修订"
 }

@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "evidence": "【故事】先读标题和开头就能看出，井边懂得词义的日期和词表记录的日期有出入。正文约 1979 汉字，站点估读 13 分钟，flashbulb 和 source 推荐对应回忆和出处。核美国盲人基金会自传第一、二、四章及手指字母图示，出生日期、病后发音、家庭手势、学拼娃娃和井边的触感均有出处。核 https://www.gutenberg.org/files/2397/2397-h/2397-h.htm#link2HCH0026 第三部第三章编者说明和 4 月 3、5、10 日书信。逐词数得 3 月 31 日共 18 个名词及 3 个动词，第九个 WATER 位于 BOX 和 MILK 之间，只有眼、手指、脚趾、头带叉，到 4 月 5 日相隔 5 天。对 https://www.afb.org/about-afb/history/online-museums/anne-sullivan-miracle-worker/anne-teacher/teaching-helen 的 4 月 5 日信，核清老师说的牛奶和杯子、学生回忆的水和杯子，以及随后主动询问的对象。第十三章末段确有熟练后无需逐字母辨认的比喻，两个章节链接定位正确。打开 Mermaid 成图 keller-water-1.png 核对横竖版六条箭头，装牛奶和接水汇到同一个杯子名称，凉水和另一手接收拼字分支清晰，图后说明限制了比较的含义。",
-  "sha256": "babc59de54ee73e37cb089c526636159797cc0ee7a3d90c034efeee2616d1497",
-  "reviewer": "独立 AI 复核 · 史料"
+  "evidence": "本次文字复核：3 月 31 日的词表和 4 月 5 日的井边记述分开，已核对海伦回忆杯子与水、莎莉文写杯子与牛奶。先前打叉的四个词保留，井边以后增加的是接连询问的范围。未将理解词义的时刻精确到字母。 图表、代码块和参考资料沿用原版。原核准记录（独立 AI 复核 · 史料，babc59de）：【故事】先读标题和开头就能看出，井边懂得词义的日期和词表记录的日期有出入。正文约 1979 汉字，站点估读 13 分钟，flashbulb 和 source 推荐对应回忆和出处。核美国盲人基金会自传第一、二、四章及手指字母图示，出生日期、病后发音、家庭手势、学拼娃娃和井边的触感均有出处。核 https://www.gutenberg.org/files/2397/2397-h/2397-h.htm#link2HCH0026 第三部第三章编者说明和 4 月 3、5、10 日书信。逐词数得 3 月 31 日共 18 个名词及 3 个动词，第九个 WATER 位于 BOX 和 MILK 之间，只有眼、手指、脚趾、头带叉，到 4 月 5 日相隔 5 天。对 https://www.afb.org/about-afb/history/online-museums/anne-sullivan-miracle-worker/anne-teacher/teaching-helen 的 4 月 5 日信，核清老师说的牛奶和杯子、学生回忆的水和杯子，以及随后主动询问的对象。第十三章末段确有熟练后无需逐字母辨认的比喻，两个章节链接定位正确。打开 Mermaid 成图 keller-water-1.png 核对横竖版六条箭头，装牛奶和接水汇到同一个杯子名称，凉水和另一手接收拼字分支清晰，图后说明限制了比较的含义。",
+  "sha256": "e54ff6eb7ff0a73d6bf134e136cc177a1679c24415faf035980befd7bfb80db9",
+  "reviewer": "独立 AI 复核 · 平叙修订"
 }

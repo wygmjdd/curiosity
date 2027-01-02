@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "sha256": "6aa736ba41e53ac82a0382d7c4fa9ec18b360873044001ab9fd5e6e82630f673",
-  "reviewer": "独立 AI 复核 · 水的去向",
-  "evidence": "查 https://www.chem.purdue.edu/gchelp/liquids/boil.html 关于液内气泡和外压的条件，https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions 例 10.6 给出海拔 10200 英尺、68 千帕与读图约 90 ℃。按 https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=4 中 344 至 373 K 的参数，计算 10^(5.08354−1663.125/(T−45.622)) 并将巴换成千帕，80、85、89、90、95 ℃ 依次得到 47.4、57.8、67.5、70.1、84.5，插值得约 89.2 ℃。依 https://openstax.org/books/college-physics-2e/pages/14-2-temperature-change-and-heat-capacity 表 14.1、https://openstax.org/books/college-physics-2e/pages/14-3-phase-change-and-latent-heat 表 14.2 复算一千克水升温约需 290 与 335 千焦，在设定功率下差 45 秒，335/2256≈0.148 千克。https://www.exploratorium.edu/food/pressure-cooking 支持低沸点会延长烹调时间。查看桌面与窄屏 Mermaid 图，分支区分等到水开与食物煮熟的计时终点，图注吻合，未把假设当实测。"
+  "sha256": "2b78d915e216d76f24d1709514e03c75ebe22c4eb429182700b7037cee7cdfff",
+  "reviewer": "独立 AI 复核 · 平叙修订",
+  "evidence": "本次文字复核：两家面馆仍按同样水量、初温和净供热比较，烧开和煮熟分开计时。核对 68 千帕约 89.2 ℃、提前约四十五秒。结露的分压和沸腾的外压已分清，推荐指向低温下的饱和蒸气压。 图表、代码块和参考资料沿用原版。原核准记录（独立 AI 复核 · 水的去向，6aa736ba）：查 https://www.chem.purdue.edu/gchelp/liquids/boil.html 关于液内气泡和外压的条件，https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions 例 10.6 给出海拔 10200 英尺、68 千帕与读图约 90 ℃。按 https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=4 中 344 至 373 K 的参数，计算 10^(5.08354−1663.125/(T−45.622)) 并将巴换成千帕，80、85、89、90、95 ℃ 依次得到 47.4、57.8、67.5、70.1、84.5，插值得约 89.2 ℃。依 https://openstax.org/books/college-physics-2e/pages/14-2-temperature-change-and-heat-capacity 表 14.1、https://openstax.org/books/college-physics-2e/pages/14-3-phase-change-and-latent-heat 表 14.2 复算一千克水升温约需 290 与 335 千焦，在设定功率下差 45 秒，335/2256≈0.148 千克。https://www.exploratorium.edu/food/pressure-cooking 支持低沸点会延长烹调时间。查看桌面与窄屏 Mermaid 图，分支区分等到水开与食物煮熟的计时终点，图注吻合，未把假设当实测。"
 }

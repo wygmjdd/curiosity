@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "sha256": "f73f97a3af537f39898de3d8d5c0696cd2054b4aadd0c3950e7fff0c39ba1217",
-  "reviewer": "独立 AI 复核 · 神经网络组交叉审读",
-  "evidence": "核对 NIDCD 的 Taste Disorders 及 https://www.nidcd.nih.gov/health/smell-disorders，鼻孔和经咽部两条路径、味觉与风味的区别和双端图一致。Besser 等原摘要 https://pubmed.ncbi.nlm.nih.gov/32175529/ 与全文 https://www.rhinologyjournal.com/Rhinology_issues/manuscript_2362.pdf 第 221 页对读，27 项初测 111 人，复测 54 人中居家 25 人、诊所 29 人，组内相关系数分别 0.870 与 0.813。7 项版 116 与 47 人另计。逐格复算虚构桃梨表，答对 5/8，给桃时答对 4/4、给梨时 1/4，答桃时确实为桃 4/7。图中两条嗅觉通路汇合，甜酸另走一支，内链定位正常。 本轮遮住摘要通读。新摘要与首屏都用桃梨两种糖，先说鼻塞，再说明只尝一颗，追问甜和辨香是两种判断。重读 NIDCD 两条路径及 Besser 摘要，111 人初测与 54 人复测有别。两版图的鼻前、鼻后支线汇合而甜酸另走口腔，例题对角和 5，给桃 4/4，报桃 4/7。"
+  "sha256": "18b5ca87a5d9071f9b5fab687beb5688de925e3a49a244ed253b9e1222acdeb8",
+  "reviewer": "独立 AI 复核 · 平叙修订",
+  "evidence": "本次文字复核：开篇分开写口腔尝甜和香气经咽部进入鼻腔。复查 111 人初测、54 人复测其中 25 人在家，七项短版单列。桃味糖四次全对和七次答桃中四次正确的分母清楚。 图表、代码块和参考资料沿用原版。原核准记录（独立 AI 复核 · 神经网络组交叉审读，f73f97a3）：核对 NIDCD 的 Taste Disorders 及 https://www.nidcd.nih.gov/health/smell-disorders，鼻孔和经咽部两条路径、味觉与风味的区别和双端图一致。Besser 等原摘要 https://pubmed.ncbi.nlm.nih.gov/32175529/ 与全文 https://www.rhinologyjournal.com/Rhinology_issues/manuscript_2362.pdf 第 221 页对读，27 项初测 111 人，复测 54 人中居家 25 人、诊所 29 人，组内相关系数分别 0.870 与 0.813。7 项版 116 与 47 人另计。逐格复算虚构桃梨表，答对 5/8，给桃时答对 4/4、给梨时 1/4，答桃时确实为桃 4/7。图中两条嗅觉通路汇合，甜酸另走一支，内链定位正常。 本轮遮住摘要通读。新摘要与首屏都用桃梨两种糖，先说鼻塞，再说明只尝一颗，追问甜和辨香是两种判断。重读 NIDCD 两条路径及 Besser 摘要，111 人初测与 54 人复测有别。两版图的鼻前、鼻后支线汇合而甜酸另走口腔，例题对角和 5，给桃 4/4，报桃 4/7。"
 }

@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "sha256": "a210d5436645197fe32a2c62922ddf5dd436b2d12a01028a92a8d206b3f51e88",
-  "reviewer": "独立 AI 复核 · 文本切分与词袋",
-  "evidence": "查 https://d2l.ai/chapter_recurrent-neural-networks/text-sequence.html 第 8.2 节，词元与词表编号、未知行、字节及合并相邻单位均有对应说明。核对 https://scikit-learn.org/stable/modules/feature_extraction.html#the-bag-of-words-representation 第 8.2.3.1 节，词元按出现次数形成特征，单词词袋不保留相对位置，支持互换人名而计数不变。https://arxiv.org/pdf/1706.03762#page=6 第 3.4、3.5 节说明输入嵌入及加法位置编码。重算借条长九字、五词元，编码分别 13245、23145，穷举 120 个排列的计数向量均为 011111，陌生人名交换前后均为 03045。已对照桌面与手机版 Mermaid 前三项编号、两支计数路径、图注和站内小节，无错链。"
+  "sha256": "c5fb02c38e7420ac644ee20959bb6c123e1d549e1e4527fa16fbcdc6a332a3a5",
+  "reviewer": "独立 AI 复核 · 平叙修订",
+  "evidence": "本次文字复核：两张借条开头交代还书人分别为小余、小林。核对人名交换时整句编号变化、词袋同为 0 1 1 1 1 1，保留同一版本词表才可查回原词的前提。两个陌生姓名同记未知和修饰语改变位置仍是独立例子。 图表、代码块和参考资料沿用原版。原核准记录（独立 AI 复核 · 文本切分与词袋，a210d543）：查 https://d2l.ai/chapter_recurrent-neural-networks/text-sequence.html 第 8.2 节，词元与词表编号、未知行、字节及合并相邻单位均有对应说明。核对 https://scikit-learn.org/stable/modules/feature_extraction.html#the-bag-of-words-representation 第 8.2.3.1 节，词元按出现次数形成特征，单词词袋不保留相对位置，支持互换人名而计数不变。https://arxiv.org/pdf/1706.03762#page=6 第 3.4、3.5 节说明输入嵌入及加法位置编码。重算借条长九字、五词元，编码分别 13245、23145，穷举 120 个排列的计数向量均为 011111，陌生人名交换前后均为 03045。已对照桌面与手机版 Mermaid 前三项编号、两支计数路径、图注和站内小节，无错链。"
 }

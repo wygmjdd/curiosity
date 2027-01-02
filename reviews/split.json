@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "sha256": "f976c0b8f8ef022d6b1ae1953b7aef5aa052820466b213fbb92cd4d03ca2200c",
-  "reviewer": "独立 AI 复核 · 换一种写法",
-  "evidence": "核对 UCI 数据说明 https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits 从 43 位书写人中分出 30 人训练、另外 13 人测试。按 https://scikit-learn.org/stable/modules/cross_validation.html 的 GroupKFold 和 https://scikit-learn.org/stable/common_pitfalls.html 的 Data leakage 检查分人、选参及只以训练数据拟合预处理的次序。独立列出两次抽签，一对原稿分开的概率为 2×0.8×0.2=0.32，固定抽 40 张时同伴进开发集的条件概率 160/199≈80.4%。四折对数 19+18+14+17=68，占八十张的 85%，改厚信封后按图和按人分别得 96% 和 80%。逐一查看 Mermaid 桌面、手机成图，右路两人仅在最后考试汇入，左路六人训练、两人验证，编号、图注及增广小节链接均相符。 本次复核遮住摘要先读信封情境，十人各抽两张便能看出为何没考到新人。新摘要两种留图法均为二十张，与后文另做一百张副本分开。复查 UCI 与两篇 scikit-learn 说明，重算抽签概率、四折及加权成绩，双端图的六加二加二与题意相符。"
+  "sha256": "fa3dbc2b2ce6f51c454a15770ab2f732bb67e2557f3fa7ae08f25121f2b9360b",
+  "reviewer": "独立 AI 复核 · 平叙修订",
+  "evidence": "本次文字复核：核对信封与分组，逐人抽两张依旧是原来十人的笔迹，留出两个完整信封才测到新人。重叠的概率 0.32、已知一张入测试后的八成以及固定四十张时的 160/199 各有前提。校正均值仍只从训练部分计算。 图表、代码块和参考资料沿用原版。原核准记录（独立 AI 复核 · 换一种写法，f976c0b8）：核对 UCI 数据说明 https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits 从 43 位书写人中分出 30 人训练、另外 13 人测试。按 https://scikit-learn.org/stable/modules/cross_validation.html 的 GroupKFold 和 https://scikit-learn.org/stable/common_pitfalls.html 的 Data leakage 检查分人、选参及只以训练数据拟合预处理的次序。独立列出两次抽签，一对原稿分开的概率为 2×0.8×0.2=0.32，固定抽 40 张时同伴进开发集的条件概率 160/199≈80.4%。四折对数 19+18+14+17=68，占八十张的 85%，改厚信封后按图和按人分别得 96% 和 80%。逐一查看 Mermaid 桌面、手机成图，右路两人仅在最后考试汇入，左路六人训练、两人验证，编号、图注及增广小节链接均相符。 本次复核遮住摘要先读信封情境，十人各抽两张便能看出为何没考到新人。新摘要两种留图法均为二十张，与后文另做一百张副本分开。复查 UCI 与两篇 scikit-learn 说明，重算抽签概率、四折及加权成绩，双端图的六加二加二与题意相符。"
 }

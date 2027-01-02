@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "evidence": "盲读开头可辨任务是比较两格凸点，文中分清异同判断和读懂文字。核美国国会图书馆 https://www.loc.gov/nls/services-and-resources/informational-publications/about-braille/ 的六点表，a 凸 1，b 凸 1、2。核 Cohen 等 https://pubmed.ncbi.nlm.nih.gov/9296495/ 和 https://pubmed.ncbi.nlm.nih.gov/10211469/ 的摘要，早年失明者辨盲文及凸字受干扰，14 岁以后失明的八人未见该效果。对照 Merabet 等 https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0003046 图 1、4、5 和方法，100 毫秒呈现，间隔 2.3 秒。逐条查看 braille-1.png 横竖 Mermaid，32 人扫描时刷指腹，另 15 人接受磁刺激后辨盲文，两路无混淆。按结果段重算第五天七人组真刺激后比假刺激后高 28.89−17.78＝11.11 个百分点，比基线高 7.62，八人对照组高 1.66。十分钟后 20.64% 对次日基线 22.86% 无显著差异，次日真刺激后 18.10%。稿件保留组内检验和远隔脑区限制。约 13 分钟，凯勒链接和两篇推荐均吻合。",
-  "sha256": "000abc99626814c33fc5c26cd55796c27e1520ddb25a981acd522ba8c075fa4f",
-  "reviewer": "独立 AI 复核 · 认知实验"
+  "evidence": "本次文字复核：先写连续蒙眼第五天和隔天的结果。核对两批人分别做扫描与磁刺激，按行比较第五天的数据，连续蒙眼组真刺激后比假刺激后多错 11.11 个百分点。保留组内检验与次日未达显著的限定。 图表、代码块和参考资料沿用原版。原核准记录（独立 AI 复核 · 认知实验，000abc99）：盲读开头可辨任务是比较两格凸点，文中分清异同判断和读懂文字。核美国国会图书馆 https://www.loc.gov/nls/services-and-resources/informational-publications/about-braille/ 的六点表，a 凸 1，b 凸 1、2。核 Cohen 等 https://pubmed.ncbi.nlm.nih.gov/9296495/ 和 https://pubmed.ncbi.nlm.nih.gov/10211469/ 的摘要，早年失明者辨盲文及凸字受干扰，14 岁以后失明的八人未见该效果。对照 Merabet 等 https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0003046 图 1、4、5 和方法，100 毫秒呈现，间隔 2.3 秒。逐条查看 braille-1.png 横竖 Mermaid，32 人扫描时刷指腹，另 15 人接受磁刺激后辨盲文，两路无混淆。按结果段重算第五天七人组真刺激后比假刺激后高 28.89−17.78＝11.11 个百分点，比基线高 7.62，八人对照组高 1.66。十分钟后 20.64% 对次日基线 22.86% 无显著差异，次日真刺激后 18.10%。稿件保留组内检验和远隔脑区限制。约 13 分钟，凯勒链接和两篇推荐均吻合。",
+  "sha256": "a078ef75da5f68182b877b51e4fab98c7945db7a9d555b917a24b2ae5dc8f432",
+  "reviewer": "独立 AI 复核 · 平叙修订"
 }

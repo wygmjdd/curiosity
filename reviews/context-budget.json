@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "sha256": "1f8f4b56cdd5309fda44e0cc39abba07306d17be74b8d97bdfaac25228ca81cd",
-  "reviewer": "独立 AI 复核 · 开篇与证据",
-  "evidence": "核对 https://platform.claude.com/docs/en/build-with-claude/context-windows 的窗口组成及工具往返计数，https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents 的按标识取材、压缩与独立笔记，以及 https://www.anthropic.com/engineering/writing-tools-for-agents 的结果筛选、截短和提示。重算预算 2400−500−750=1150，四项合计 1700，超 550。换短笺合计 1000，余 150，短笺上限 250。文中清楚标成假设。核对原来信和内链，打开 training 的 grey-scores.png，实际重跑训练代码，x=y=0.5 两次约为 4.42×10⁻¹⁶ 和 0.999999999997。两版 Mermaid 都先区分单行存在与全表检查，图注限定两项完整目录，未推及网页所有元素。 本次修订复核，本版先交代灰纸得分、来信、目录的两项查验，独立看正文即可理解删去一行会丢失哪条依据。已请作者改正引用并比对 agents 的原信，“第五张纸片”和“解释两个分数为什么不同”均逐字相符。核对新增的完整练习目录、两版流程图和训练曲线，重跑训练与预算计算。"
+  "sha256": "26c254eeae6c2fec3be2eba3043db4ee0f07c1f21e3776d2ee49bb4e2cb5d50a",
+  "reviewer": "独立 AI 复核 · 平叙修订",
+  "evidence": "本次文字复核：重新核对只留一行与保留完整目录的证据差别。去掉 550 个 token 的候选段落仍能查标题和标识，无法查正文分数。容量算例与 v8 不能替代 v7 的条件保留。 图表、代码块和参考资料沿用原版。原核准记录（独立 AI 复核 · 开篇与证据，1f8f4b56）：核对 https://platform.claude.com/docs/en/build-with-claude/context-windows 的窗口组成及工具往返计数，https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents 的按标识取材、压缩与独立笔记，以及 https://www.anthropic.com/engineering/writing-tools-for-agents 的结果筛选、截短和提示。重算预算 2400−500−750=1150，四项合计 1700，超 550。换短笺合计 1000，余 150，短笺上限 250。文中清楚标成假设。核对原来信和内链，打开 training 的 grey-scores.png，实际重跑训练代码，x=y=0.5 两次约为 4.42×10⁻¹⁶ 和 0.999999999997。两版 Mermaid 都先区分单行存在与全表检查，图注限定两项完整目录，未推及网页所有元素。 本次修订复核，本版先交代灰纸得分、来信、目录的两项查验，独立看正文即可理解删去一行会丢失哪条依据。已请作者改正引用并比对 agents 的原信，“第五张纸片”和“解释两个分数为什么不同”均逐字相符。核对新增的完整练习目录、两版流程图和训练曲线，重跑训练与预算计算。"
 }

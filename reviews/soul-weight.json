@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "evidence": "【故事】以病床上的那声撞响引出标题，删去关于站位的歧义句后，秤杆和挡杆的位置清楚。约 1827 汉字，推荐 alien-interview、wording 与各自题意相合。对照 https://newdualism.org/papers/D.MacDougall/soul-substance.htm 1907 年六例逐条检查，第一例 3 小时 40 分后少 3/4 盎司，第二例从停呼吸到确认 18 分钟的合计未重复相加，第三例两次下降，第五例重调后等了 15 分钟，第四、六例原作者弃用而非记零。麦吉尔大学 https://www.mcgill.ca/oss/article/did-you-know-general-science/story-behind-21-grams 可对读流传说法。查 NIST Handbook 44 附录 C 第 22 页常衡盎司合 28.349523125 克，按稿件取 28.35，重算四分之三为 21.2625，半盎司及一盎司半各约 14 和 43 克。误填零的举例 (21+0)/2=10.5。看过 Mermaid 两种布局，第三例先后变化和两个计数截止点一致，结尾区分称重记录与身份存续。",
-  "sha256": "563e3af610274c79496ed4cbd57383185bf9b28037cb8d9b4329cf0c74ef0165",
-  "reviewer": "独立 AI 复核 · Codex（知觉与身体组）"
+  "evidence": "本次文字复核：开头已交代二十一克是第一例四分之三盎司的换算值。核对六例卡片与改写后的练习，未把无效读数当作零，第三例两个观察终点仍对应约十四克和四十三克。结尾分开称重与身份存续所需的证据。 图表、代码块和参考资料沿用原版。原核准记录（独立 AI 复核 · Codex（知觉与身体组），563e3af6）：【故事】以病床上的那声撞响引出标题，删去关于站位的歧义句后，秤杆和挡杆的位置清楚。约 1827 汉字，推荐 alien-interview、wording 与各自题意相合。对照 https://newdualism.org/papers/D.MacDougall/soul-substance.htm 1907 年六例逐条检查，第一例 3 小时 40 分后少 3/4 盎司，第二例从停呼吸到确认 18 分钟的合计未重复相加，第三例两次下降，第五例重调后等了 15 分钟，第四、六例原作者弃用而非记零。麦吉尔大学 https://www.mcgill.ca/oss/article/did-you-know-general-science/story-behind-21-grams 可对读流传说法。查 NIST Handbook 44 附录 C 第 22 页常衡盎司合 28.349523125 克，按稿件取 28.35，重算四分之三为 21.2625，半盎司及一盎司半各约 14 和 43 克。误填零的举例 (21+0)/2=10.5。看过 Mermaid 两种布局，第三例先后变化和两个计数截止点一致，结尾区分称重记录与身份存续。",
+  "sha256": "a0c9f499cc274b24cb5b550847a79167dea4d4c6b3516aa9709f7baaa065811a",
+  "reviewer": "独立 AI 复核 · 平叙修订"
 }

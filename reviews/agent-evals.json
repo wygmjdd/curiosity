@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "sha256": "801af21e3ce19a74d736ad74f7b93b8713fc6a8286c1b97dc6a373672eac1503",
-  "reviewer": "独立 AI 复核 · 开篇与证据",
-  "evidence": "核对 https://www.anthropic.com/research/demystifying-evals-for-ai-agents 的 The structure of an evaluation、Why build evaluations? 及第 3 至 5 步，确认轨迹与环境结果的区别、正反两类任务、独立运行和避免限定单一路径。查 https://docs.python.org/3.14/builtins/functions.html#zip 后以 Python 3.14.11 执行，甲多给 5、漏给 3，乙多给 6、指错 2。将乙末项删掉抛 ValueError，六个空栏漏给 1、2、3。核算甲乙均过四题，有效建议占比分别为 2/3、2/4。逐支核过桌面、手机图，保住第 1、4 题，退步 2、6，改对 3、5，和两份答卷一致。 本次修订复核，开头先说明助手为何要改、改了哪句和两次都过四题，正文随即举第一封信教读者怎么判。对照两版图与两张表独立跑完整、缺末项和全空三种答卷，逐题得到退步 2、6，改对 3、5。核对原文关于判分与隔离的建议。"
+  "sha256": "655c980a4f84847db1ddac67a52636ee2f42a6908af50933e52cf06caca887b5",
+  "reviewer": "独立 AI 复核 · 平叙修订",
+  "evidence": "本次文字复核：两份同分答卷的变化已在开头写明。对表重数第二、六题退步，第三、五题改对，首三位仍只有两人收到正确地址。区分建议是否可用的分母，保留隔离查询、缺记录报错和归因限制。 图表、代码块和参考资料沿用原版。原核准记录（独立 AI 复核 · 开篇与证据，801af21e）：核对 https://www.anthropic.com/research/demystifying-evals-for-ai-agents 的 The structure of an evaluation、Why build evaluations? 及第 3 至 5 步，确认轨迹与环境结果的区别、正反两类任务、独立运行和避免限定单一路径。查 https://docs.python.org/3.14/builtins/functions.html#zip 后以 Python 3.14.11 执行，甲多给 5、漏给 3，乙多给 6、指错 2。将乙末项删掉抛 ValueError，六个空栏漏给 1、2、3。核算甲乙均过四题，有效建议占比分别为 2/3、2/4。逐支核过桌面、手机图，保住第 1、4 题，退步 2、6，改对 3、5，和两份答卷一致。 本次修订复核，开头先说明助手为何要改、改了哪句和两次都过四题，正文随即举第一封信教读者怎么判。对照两版图与两张表独立跑完整、缺末项和全空三种答卷，逐题得到退步 2、6，改对 3、5。核对原文关于判分与隔离的建议。"
 }

@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "sha256": "d8598419760110bca82360183ff849825d9861c7d3acf69c521a1137749213bd",
-  "reviewer": "独立 AI 复核 · 卷积与图像识别",
-  "evidence": "核读 https://d2l.ai/chapter_convolutional-neural-networks/channels.html 第 6.4.1 至 6.4.3 节、式 6.4.3 和 6.4.4 以及 https://d2l.ai/chapter_convolutional-neural-networks/padding-and-strides.html 式 6.3.2。逐窗重算 01001 的双向差分和 ReLU，甲乙为 1001、0100，跨两列合并后 100，颜色互换后找黑线输出 000。偏置 −0.8 时，浅线和单边都得 0.2。2 个输入、4 个输出、3×3 卷积各有 18 个权重共 76 个参数，两个宽度对应 2704、5616 个输出，重乘 18 为 48672、101088。桌面和手机成图两通道各取一项，汇合后只扣一次偏置，和文中相符，引用小节已核。"
+  "sha256": "a699b172520341ff9ba2a0616143374d73daed29997cfc7f41bbc651ef021ed0",
+  "reviewer": "独立 AI 复核 · 平叙修订",
+  "evidence": "本次文字复核：开篇先比较黑白互换的带符号差值，两个通道分别留下加深和变浅的量，与两组卷积核一致。末段仅加倍宽度，乘法次数从 48672 到 101088，仍有 76 个参数，逐项相乘和不补边的条件都保留了。 图表、代码块和参考资料沿用原版。原核准记录（独立 AI 复核 · 卷积与图像识别，d8598419）：核读 https://d2l.ai/chapter_convolutional-neural-networks/channels.html 第 6.4.1 至 6.4.3 节、式 6.4.3 和 6.4.4 以及 https://d2l.ai/chapter_convolutional-neural-networks/padding-and-strides.html 式 6.3.2。逐窗重算 01001 的双向差分和 ReLU，甲乙为 1001、0100，跨两列合并后 100，颜色互换后找黑线输出 000。偏置 −0.8 时，浅线和单边都得 0.2。2 个输入、4 个输出、3×3 卷积各有 18 个权重共 76 个参数，两个宽度对应 2704、5616 个输出，重乘 18 为 48672、101088。桌面和手机成图两通道各取一项，汇合后只扣一次偏置，和文中相符，引用小节已核。"
 }

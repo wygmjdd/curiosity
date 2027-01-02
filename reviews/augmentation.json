@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "sha256": "8f38170690514e241ad0b107876befe1cabc3b85fc8c606ed61279bd50319893",
-  "reviewer": "独立 AI 复核 · 卷积与图像识别",
-  "evidence": "https://link.springer.com/article/10.1186/s40537-019-0197-0 的 Geometric transformations 和 Rotation 以 6、9 说明变换不一定保留标签。https://d2l.ai/chapter_computer-vision/image-augmentation.html 第 20.1.1 节与 https://scikit-learn.org/stable/modules/cross_validation.html 第 3.1.2.4 节支持图像变换和分组留出。取稿中两幅 5×5 点阵按行展平，一幅逆序后逐格等于另一幅，保留原标时每对恰有一个相同预测答对。按 −ln(p(1−p))/2 重算为 1.204、0.780、0.693。副本计权 30/40，训练比较 200/10=20 步，均标为设例。两版 Mermaid 的甲原图与乙旋转图汇入同一输入，标签冲突正确，站内链接有效。 本次复核遮住摘要，先照背面归档再看正面，能解释标 6 的抽屉中为何会有像 9 的图。核对综述的 6 versus 9 示例、教材增广小节和分组规则，逐格旋转两张表，复算三行损失与两组训练次数。桌面、手机版图的原图与副本标识相反、外形相同。"
+  "sha256": "22b006583b3c423891ded334d7956c7c8d6e0ff4879c22c697badcfef0580b0c",
+  "reviewer": "独立 AI 复核 · 平叙修订",
+  "evidence": "本次文字复核：旋转副本的标签取舍分别按当前字形、原表内容说明。两张像素相同而标签不同的图等权计分时，p 与 1−p 乘积在各半时最大，改写没有把这一结论推广到真实手写字。副本权重和独立留出仍可核对。 图表、代码块和参考资料沿用原版。原核准记录（独立 AI 复核 · 卷积与图像识别，8f381706）：https://link.springer.com/article/10.1186/s40537-019-0197-0 的 Geometric transformations 和 Rotation 以 6、9 说明变换不一定保留标签。https://d2l.ai/chapter_computer-vision/image-augmentation.html 第 20.1.1 节与 https://scikit-learn.org/stable/modules/cross_validation.html 第 3.1.2.4 节支持图像变换和分组留出。取稿中两幅 5×5 点阵按行展平，一幅逆序后逐格等于另一幅，保留原标时每对恰有一个相同预测答对。按 −ln(p(1−p))/2 重算为 1.204、0.780、0.693。副本计权 30/40，训练比较 200/10=20 步，均标为设例。两版 Mermaid 的甲原图与乙旋转图汇入同一输入，标签冲突正确，站内链接有效。 本次复核遮住摘要，先照背面归档再看正面，能解释标 6 的抽屉中为何会有像 9 的图。核对综述的 6 versus 9 示例、教材增广小节和分组规则，逐格旋转两张表，复算三行损失与两组训练次数。桌面、手机版图的原图与副本标识相反、外形相同。"
 }

@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "sha256": "e0e1d2f7a713865e33deeec386ee0e88d9e434b4e4f9d6716672667531d5257b",
-  "reviewer": "独立 AI 复核 · Agent 开发与离线实验",
-  "evidence": "确认题名已与三次总查询一致。对读 Hugging Face 的 Observation 部分和 https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview 客户端工具示例，核对 tool_result 的 tool_use_id，Anthropic 关于迭代上限的说明与 Python 的 https://docs.python.org/3/library/stdtypes.html#truth-value-testing 支持原文。Python 3.12.13 和 3.14.11 直接抽取代码运行。正常两轮查一次，给出 v7 #fifth。漏传后连查三次，每次拿回两行，改上限所得为 30 次。只给一轮会耗尽，错误的 one 能通过，抢答则无证据。空字典路径先追问，误用真值又查三次。桌面和手机图中查到两行后，两路下一轮分别收到两行与零行，对应实验输出。 本次复核先遮摘要，编辑的找链接要求、training 短名、工具名和三行记录都有对应解释。新版目录和 training 标题相符。重跑正文、漏传、空结果与次数限制等变体，两种 Python 输出均与上次一致。桌面和手机的两路送入第二轮后分别给出建议与再次查目录。"
+  "sha256": "d4d1706f3d46e3a309c7a4ea3c0f734613e185007cd85f92b08e7c4d1339abab",
+  "reviewer": "独立 AI 复核 · 平叙修订",
+  "evidence": "本次文字复核：改后开头直接交代三次查询由漏传结果引起。对照 choose 和 run，确认正常两轮查一次，漏传时重复三轮，过滤到空对象会要求补充原文，四种故障仍可区分。 图表、代码块和参考资料沿用原版。原核准记录（独立 AI 复核 · Agent 开发与离线实验，e0e1d2f7）：确认题名已与三次总查询一致。对读 Hugging Face 的 Observation 部分和 https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview 客户端工具示例，核对 tool_result 的 tool_use_id，Anthropic 关于迭代上限的说明与 Python 的 https://docs.python.org/3/library/stdtypes.html#truth-value-testing 支持原文。Python 3.12.13 和 3.14.11 直接抽取代码运行。正常两轮查一次，给出 v7 #fifth。漏传后连查三次，每次拿回两行，改上限所得为 30 次。只给一轮会耗尽，错误的 one 能通过，抢答则无证据。空字典路径先追问，误用真值又查三次。桌面和手机图中查到两行后，两路下一轮分别收到两行与零行，对应实验输出。 本次复核先遮摘要，编辑的找链接要求、training 短名、工具名和三行记录都有对应解释。新版目录和 training 标题相符。重跑正文、漏传、空结果与次数限制等变体，两种 Python 输出均与上次一致。桌面和手机的两路送入第二轮后分别给出建议与再次查目录。"
 }

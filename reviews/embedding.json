@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "sha256": "6a0bf7de726989a719d9837d5be8824f9fc1d085f62a68feba648aa195224ee2",
-  "reviewer": "独立 AI 复核 · 词向量与共现",
-  "evidence": "已复查新版两张填空条，书和伞均紧随被遮住的动词，符合只数右邻名词的前提。对照 https://d2l.ai/chapter_natural-language-processing-pretraining/word2vec.html 第 18.1.3 节中心词预测语境、https://d2l.ai/chapter_natural-language-processing-pretraining/similarity-analogy.html 第 18.7 节余弦检索和 https://aclanthology.org/D14-1162.pdf#page=2 第 3 节 GloVe 共现矩阵。三行 8+5+4=17，加球、灯两项为 19。借与还点积 20，范数乘积 20，余弦为 1。借与修为 14/√680，修与还为 7/√170，两者均约 0.5368755。补栏后借与还为 20/√410≈0.9877296，单列正数余弦为 1，零向量例外表述正确。已看桌面和手机版 Mermaid，借、还两路同到四分之三，修为五分之一，图注和站内链接均匹配。"
+  "sha256": "cdcff1c23665fff05fd9500a1018eb657e40d28a7f0d522a2ff6918f7cedbbd5",
+  "reviewer": "独立 AI 复核 · 平叙修订",
+  "evidence": "本次文字复核：改写把填空条与右邻物件的统计连起来。借与还的向量长度相差一倍，点积 20 和自点积 10 的区别清楚，余弦均为 1。只统计书和伞、未统计球和灯及零向量无定义的限定均保留。 图表、代码块和参考资料沿用原版。原核准记录（独立 AI 复核 · 词向量与共现，6a0bf7de）：已复查新版两张填空条，书和伞均紧随被遮住的动词，符合只数右邻名词的前提。对照 https://d2l.ai/chapter_natural-language-processing-pretraining/word2vec.html 第 18.1.3 节中心词预测语境、https://d2l.ai/chapter_natural-language-processing-pretraining/similarity-analogy.html 第 18.7 节余弦检索和 https://aclanthology.org/D14-1162.pdf#page=2 第 3 节 GloVe 共现矩阵。三行 8+5+4=17，加球、灯两项为 19。借与还点积 20，范数乘积 20，余弦为 1。借与修为 14/√680，修与还为 7/√170，两者均约 0.5368755。补栏后借与还为 20/√410≈0.9877296，单列正数余弦为 1，零向量例外表述正确。已看桌面和手机版 Mermaid，借、还两路同到四分之三，修为五分之一，图注和站内链接均匹配。"
 }

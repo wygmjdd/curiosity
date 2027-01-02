@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "sha256": "7a769902820e479b83de202ed98311288c35c96d172e4c6ec28fd57ae30446e3",
-  "reviewer": "独立 AI 复核 · 同步自转与月相周期",
-  "evidence": "核对 https://science.nasa.gov/moon/tidal-locking/ 形变延迟、耗散与第二段紫点动画图注，https://science.nasa.gov/moon/moon-phases/ 的 Our Wobbly Moon 及 27.322 天，另查 Top Moon Questions 中背面受光与 29.5 天以及 https://science.nasa.gov/earth/facts/ 的 365.25 天。杯把同步路径为左、下、右、上、左，同向转满 360°，反向在上下位置均背对茶壶。日均角速度 13.1762° 和 0.9856°，相对追满一圈约 29.531 天。两版 Mermaid 均从初始快速旋转、差异引力追到偏位隆起与减速力矩，六条箭头符合文字中的简化前提，站内引用有效。"
+  "sha256": "018aa1d3cfff1788604052c5e374aeb51329f54774aa3f32b1fbd018bd4afbd6",
+  "reviewer": "独立 AI 复核 · 平叙修订",
+  "evidence": "本次文字复核：开头交代同向且周期相等，保留月面大致不变的限定。杯把朝壶时依次向左、下、右、上、左，转满 360°。反向转时在上下两处背对壶，正背面划分与昼夜仍按不同方向说明。 图表、代码块和参考资料沿用原版。原核准记录（独立 AI 复核 · 同步自转与月相周期，7a769902）：核对 https://science.nasa.gov/moon/tidal-locking/ 形变延迟、耗散与第二段紫点动画图注，https://science.nasa.gov/moon/moon-phases/ 的 Our Wobbly Moon 及 27.322 天，另查 Top Moon Questions 中背面受光与 29.5 天以及 https://science.nasa.gov/earth/facts/ 的 365.25 天。杯把同步路径为左、下、右、上、左，同向转满 360°，反向在上下位置均背对茶壶。日均角速度 13.1762° 和 0.9856°，相对追满一圈约 29.531 天。两版 Mermaid 均从初始快速旋转、差异引力追到偏位隆起与减速力矩，六条箭头符合文字中的简化前提，站内引用有效。"
 }

@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "sha256": "f71ce4c357bff2f7f3d51b4267e6d828ea4685f3587daef4d1201061a456c56c",
-  "reviewer": "独立 AI 复核 · 开篇与证据",
-  "evidence": "逐节读 OpenAI Agents SDK for Python v0.4.2 的 https://github.com/openai/openai-agents-python/blob/v0.4.2/docs/agents.md#multi-agent-system-design-patterns 和 https://github.com/openai/openai-agents-python/blob/v0.4.2/docs/running_agents.md#the-agent-loop ，确认作为工具的下属返回结果，移交会更新当前助手和输入，取得最终输出即结束。另核同版 Conversations/chat threads 及 https://github.com/openai/openai-agents-python/blob/v0.4.2/docs/handoffs.md#input-filters ，前者新一轮分别传入助手与会话材料，后者明确移交时默认可见先前历史。桌面、手机流程图两支分别止于接待与目录追问，核对证据表与训练篇 one 和 fifth 符合。以 Python 3.14.11 运行原例，输出 source、topic、version、pending 及 False，将编号 617 置于 topic 后为 True，验证示例的过滤范围。 本次修订复核，先让读者看到两条消息附带的材料有何不同，因而能判断两次相同追问重复在哪里。回到 SDK v0.4.2 核对两种控制关系和历史过滤，再验图中最后分别由谁开口，重跑四栏提取和修改 topic 后的泄漏示例。"
+  "sha256": "ff85317b15e20cf6b68a2d5d758881f62f920a9552faae01c91a01746478bf29",
+  "reviewer": "独立 AI 复核 · 平叙修订",
+  "evidence": "本次文字复核：委派后由接待追问，移交后由目录助手接话，两种安排与图中分支一致。版本限定仍是 v0.4.2，保留重新运行要记住当前助手、检查历史消息和 617 也可能出现在保留字段的条件。 图表、代码块和参考资料沿用原版。原核准记录（独立 AI 复核 · 开篇与证据，f71ce4c3）：逐节读 OpenAI Agents SDK for Python v0.4.2 的 https://github.com/openai/openai-agents-python/blob/v0.4.2/docs/agents.md#multi-agent-system-design-patterns 和 https://github.com/openai/openai-agents-python/blob/v0.4.2/docs/running_agents.md#the-agent-loop ，确认作为工具的下属返回结果，移交会更新当前助手和输入，取得最终输出即结束。另核同版 Conversations/chat threads 及 https://github.com/openai/openai-agents-python/blob/v0.4.2/docs/handoffs.md#input-filters ，前者新一轮分别传入助手与会话材料，后者明确移交时默认可见先前历史。桌面、手机流程图两支分别止于接待与目录追问，核对证据表与训练篇 one 和 fifth 符合。以 Python 3.14.11 运行原例，输出 source、topic、version、pending 及 False，将编号 617 置于 topic 后为 True，验证示例的过滤范围。 本次修订复核，先让读者看到两条消息附带的材料有何不同，因而能判断两次相同追问重复在哪里。回到 SDK v0.4.2 核对两种控制关系和历史过滤，再验图中最后分别由谁开口，重跑四栏提取和修改 topic 后的泄漏示例。"
 }
