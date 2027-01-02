@@ -34,10 +34,12 @@ go mod download
 
 ## AI 好奇周刊
 
-本机 Orca 任务「AI 好奇周刊 · 周日采集与发布」每周日 20:00（上海时间）在这个工作区开启新会话。错过时间后可在 12 小时内补跑一次。需要 Mac 上的 Orca 调度服务、已登录的 Codex、联网能力和本机技能。补跑时仍取上一周的周一至周日，记录实际采集时刻。手工采集也可以从本仓库发起。
+手工采集和周日任务都使用仓库里的[周刊采集技能](.agents/skills/ai-curiosity-radar/SKILL.md)和[平叙写作规范](.agents/skills/curiosity-plain-zh/SKILL.md)，无需另装同名技能。动笔前读两份文件，交稿前按平叙规范逐段、逐行复核标题、摘要、四个模块和素材表。补跑复用已有稿件时也要复核。
+
+本机 Orca 任务「AI 好奇周刊 · 周日采集与发布」每周日 20:00（上海时间）在这个工作区开启新会话。需要 Mac 上的 Orca 调度服务、已登录的 Codex 和联网能力。错过时间后可在 12 小时内补跑一次，仍取本期周一至周日，记录实际采集时刻。手工采集时可以在仓库根目录发起以下请求。
 
 ```text
-$ai-curiosity-radar 整理最近 7 天的 AI 好奇记，和 ai-curiosity/ 中的往期及个人博客去重。保留四个模块、六列素材表、统计范围、采集时刻和原文链接，用面向读者的口吻，保存到 ai-curiosity/YYYY-MM-DD.md。另给本期拟一个问题式标题和一句摘要。
+请先读仓库里的 .agents/skills/ai-curiosity-radar/SKILL.md 和 .agents/skills/curiosity-plain-zh/SKILL.md。整理最近 7 天的 AI 好奇周刊，按采集技能去重、核验并保留四个模块和六列素材表。按平叙规范写作并复核，正文保存到 ai-curiosity/YYYY-MM-DD.md，另给本期拟一个问题式标题和一句摘要。
 ```
 
 核对内容后，在 [周刊目录](data/weekly.json) 以窗口截止日为键填写 `title` 和 `summary`。正文沿用技能的 Markdown，网页把「候选素材」排成可展开的「本周清单」。

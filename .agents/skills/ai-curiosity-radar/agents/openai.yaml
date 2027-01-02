@@ -1,0 +1,4 @@
+interface:
+  display_name: "好奇心图书馆 · AI 好奇周刊"
+  short_description: "核验本周 AI 动态，按图书馆的平叙规范写周刊、标题和摘要"
+  default_prompt: "请用本仓库的 $ai-curiosity-radar 整理最近七天的 AI 好奇周刊，按 $curiosity-plain-zh 写作并复核标题、摘要和正文。"
